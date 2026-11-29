@@ -4,6 +4,27 @@ All notable changes to the Atlas of European Collectives.
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 MAJOR = the findings change; MINOR = a facet, region or section is added; PATCH = corrections, wording, styling.
 
+## [4.0.0] - 2026-11-28
+### Fixed
+- **Genetic descent 54-region summary chart (`#genfig`) CSS text overlap:** `.ydstack li` had a fixed `3em` third grid column while `#genfig`'s right-hand labels (`LAT 0.51`, `USA 4.4`, etc.) forced `min-width: 6.5em`, causing column 1 labels to overflow across the column gap onto column 2's region names. Added dedicated `.ydstack.genstack` grid sizing (`grid-template-columns: 9.5em 1fr 5.6em`, `columns: 2 26em`, `column-gap: 32px`, `white-space: nowrap`), removed the inline override, and widened `.ydrank button`'s value track (`3.6em`) on Plate I.
+
+### Changed
+- **Rebuilt four weak scored facets from fuller, multi-source published empirical data:**
+  1. **Family & kinship (`fam`) — reliability rose 4× ($0.14 \to 0.58$), missing pairs dropped 78% ($267 \to 60$, zero territorial units missing):**
+     - Replaced the 21-society manual Ethnographic Atlas match with **Schulz, Bahrami-Rad, Beauchamp & Henrich's (2019, *Science* 366; Dryad `doi:10.5061/dryad.2rbnzs7hs`)** country-level Kinship Intensity Index (`KII`), covering 52 of 54 regions (including New Zealand, Germany, France, UK, Nordic states, Italy, Poland, Austria, Switzerland, Slovakia, Croatia, Bosnia, Macedonia, USA, Canada, Australia, Israel and Ibero-America).
+     - Upgraded consanguineous marriage rates from FiveThirtyEight's linear extract to Schulz et al.'s (2019) full Bittles compilation (`bit_consang`, 29 regions, adding Germany `0.45%` and multi-survey national averages including Israel `10.77%`) and **log₁₀-transformed** the scale so European variation (`0.1%–4.1%`) is no longer crushed by Israel.
+  2. **Civic trust (`civ`) — upgraded from single-indicator (`untested`) to `r = 0.71` (passes the `0.70` pass mark):**
+     - Paired WVS/EVS generalized interpersonal trust (`"most people can be trusted"`) with **Transparency International's 2024 Corruption Perceptions Index (CPI, 0–100)** across all 53 territorial regions (level $r = 0.79$, distance Spearman–Brown $r = 0.71$).
+  3. **Individualism (`ind`) — upgraded from single 1970s IBM Hofstede (`untested`, 485 missing pairs) to three independent survey programs (`r = 0.58`, missing pairs cut 76% to 117):**
+     - Combined **Hofstede (2015)**, **Minkov & Kaasa's (2022, *Journal of International Management*)** 102-country WVS/EVS revision (adding Iceland, Belarus, Ukraine, Galicia, Bosnia, Montenegro, North Macedonia and Albania), and **Schwartz's (2006)** Autonomy-minus-Embeddedness score from the Schwartz Value Survey (with separate English and French Canadian samples), lifting coverage from 44 to 52 of 54 regions and removing Hofstede's single-survey Slovenia (`27`) and Hungary (`80`) anomalies.
+  4. **Foodways (`food`) — reliability rose +55% ($0.27 \to 0.41$), `drink vs fat` correlation rose 6× ($0.04 \to 0.24$):**
+     - Split the 2-way cooking-fat composition (`animal fat` vs `vegetable oil`) into a **3-way composition (`animal fat`, `olive oil`, `seed & other vegetable oils`)** using **FAOSTAT 2013 olive oil calories** (same year as the existing FAO table), separating Braudel's Mediterranean olive-oil frontier (Greece 48%, Spain 37%, Italy 30%, Portugal 21%) from Eastern European sunflower oil and New-World soybean oil. Updated `#foodviz` stacked bar chart with three distinct fat colours.
+- **Major finding change (v4.0.0):**
+  - **Latin Roman West: 38 regions** (up from 36), **Byzantine East: 13** (down from 15), **Outliers: 3** (Israel, Ashkenazim, Ibero-America).
+  - **Zero unresolved regions across 300 facet resamples** (previously Slovenia 43% and Croatia 46%): **Croatia (68%)** and **Slovenia (72%)** return to the Latin Roman West alongside Estonia, Latvia and Lithuania (90–91%), while every Byzantine East region sits at 77–93%.
+  - **Major stability gains:** Dropping both present-day surveys (Civic trust & Individualism) now reproduces the exact 38–13–3 split (`holds`), removing any block of hand-drawn sub-national regions — or all 14 at once — holds **7 of 7** (`holds`), cophenetic correlation rises to **0.85**, average silhouette rises to **0.30**, Latin Roman West Jaccard stability rises to **0.97**, and the finer cut separates **9 recognisable sub-groups** (including **Southern Romance** cleanly named without Ibero-America).
+  - Updated Abstract, Plates II–IV, Methodology, Category explanations, `CORRNOTE`, `SPEC`, `#famWorked`/`#famCous`, Conclusion and Footer version to match live browser values.
+
 ## [3.0.0] - 2026-11-28
 ### Added
 - **Birthright › Genetic descent** (scored facet, replacing Biological and Y-DNA): pairwise genome-wide autosomal genetic distance (unbiased Hudson $F_{\mathrm{ST}}$, clustered on its Euclidean metric $\sqrt{F_{\mathrm{ST}}}$) computed offline from the **Allen Ancient DNA Resource (AADR) v66.p1** `compatibility_HO` panel (276,725 autosomal SNPs; 2,263 unique unrelated present-day diploid individuals across 48 reference pools; Mallick et al. 2024; Fournier et al. 2025). Reproducible build script in `research/aadr/compute_fst.mjs` and JSON output in `research/aadr/fst_54x54.json`.
