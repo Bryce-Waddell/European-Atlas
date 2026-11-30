@@ -11,7 +11,7 @@ Writes, next to this script:
 The tree is mirrored about its centre: Nature branches left, Nurture right, each
 family a row of cards running outward from the central spine; each card names how
 its 0-1 distance is taken. Below it, the steps from distances to commonwealths.
-Edit NATURE / NURTURE / REGIONS / STEPS and re-run; then paste the inline SVG over
+Edit NATURE / NURTURE / STEPS and re-run; then paste the inline SVG over
 the <svg> inside <figure class="txfig"> in index.html.
 """
 from __future__ import annotations
@@ -65,15 +65,6 @@ NURTURE = [
     ("Art", [("Architecture", "category · fixed table")]),
 ]
 
-REGIONS = [
-    "56 units, drawn by cultural region rather than by state:",
-    "Bavaria, Swabia, the Rhineland and North Germany;",
-    "North Italy, the Mezzogiorno and Sardinia; Bohemia;",
-    "Galicia; Ulster; Québec; the settler societies; Israel",
-    "and the Ashkenazi diaspora; and Latin America as",
-    "Southern Cone, Brazil, and Mesoamerica & Andes.",
-    "Every pair is compared: 1,540 pairs.",
-]
 
 STEPS = [
     ("One scale", "each pair of regions gets", "a distance from 0 to 1"),
@@ -172,12 +163,7 @@ for did, side, accent, lines in domains:
             edge(f"e_t_{gid}_{k}", [(tick_x, y0 + BAND_H), (tick_x, cy)], accent, 1.4)
         row_bottom[did] = cy + CARD_H
 
-# left-hand lower area: the regions being compared, aligned to Nurture's last row
 Y_END = row_bottom["nurture"]
-reg_y = row_bottom["nature"] + 34
-node("regions", M, reg_y, BAND_W, Y_END - reg_y, "note",
-     [L("Regions compared", ROMAN, 17, "ink", 600)]
-     + [L(s, COND, 14, "soft") for s in REGIONS], align="start", valign="top", pad=16)
 
 # pipeline band
 Y_BAND = Y_END + 34
@@ -222,8 +208,7 @@ ARIA = ("Diagram of the atlas's method, mirrored about its centre. Peoplehood di
         "(Geographic descent). Nurture, on the right, in five families: Word and learning "
         "(Language, Script, Learning); Faith and festival (Confession, Festive calendar); Law "
         "and society (Legal family, Civic trust, Individualism); Household (Family and kinship, "
-        "Foodways); and Art (Architecture). Each card names how its distance is taken. Fifty-six "
-        "regions are compared pair by pair. Below, six steps: one 0 to 1 scale, equal spread, "
+        "Foodways); and Art (Architecture). Each card names how its distance is taken. Below, six steps: one 0 to 1 scale, equal spread, "
         "a shared voice for correlated measures, a weighted mean, average-linkage clustering "
         "over 300 resamples to a consensus tree, and extreme units (z above 3.5) set apart, with support shown.")
 
