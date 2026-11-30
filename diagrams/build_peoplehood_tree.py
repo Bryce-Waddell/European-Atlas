@@ -81,7 +81,7 @@ STEPS = [
     ("Shared voice", "correlated measures", "split one weight"),
     ("Combine", "weighted mean; gaps", "shared, never guessed"),
     ("Cluster", "average linkage, 300", "resamples → consensus"),
-    ("Outliers & support", "extreme units set aside;", "support shown per region"),
+    ("Set apart & support", "units with z > 3.5 stand", "apart; support per region"),
 ]
 
 # ---------------------------------------------------------------- layout ---
@@ -225,7 +225,7 @@ ARIA = ("Diagram of the atlas's method, mirrored about its centre. Peoplehood di
         "Foodways); and Art (Architecture). Each card names how its distance is taken. Fifty-six "
         "regions are compared pair by pair. Below, six steps: one 0 to 1 scale, equal spread, "
         "a shared voice for correlated measures, a weighted mean, average-linkage clustering "
-        "over 300 resamples to a consensus tree, and outliers set aside with support shown.")
+        "over 300 resamples to a consensus tree, and extreme units (z above 3.5) set apart, with support shown.")
 
 
 def v(k):
