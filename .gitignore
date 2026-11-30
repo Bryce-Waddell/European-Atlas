@@ -19,3 +19,8 @@ responses*.json
 
 # local version snapshots: keep out of the public site
 index_v*.html
+
+# local raw datasets, private drafts, and workspace config (keep out of public site repo)
+AADR/
+writing/
+.claude/
