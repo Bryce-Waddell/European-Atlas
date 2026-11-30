@@ -1,0 +1,156 @@
+<svg viewBox="0 0 1040 914" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram of the atlas&#x27;s method, mirrored about its centre. Peoplehood divides into Nature and Nurture. Nature, on the left: Ancestry (Genetic descent) and Setting (Geographic descent). Nurture, on the right, in five families: Word and learning (Language, Script, Learning); Faith and festival (Confession, Festive calendar); Law and society (Legal family, Civic trust, Individualism); Household (Family and kinship, Foodways); and Art (Architecture). Each card names how its distance is taken. Fifty-six regions are compared pair by pair. Below, six steps: one 0 to 1 scale, equal spread, a shared voice for correlated measures, a weighted mean, average-linkage clustering over 300 resamples to a consensus tree, and outliers set aside with support shown.">
+<defs><marker id="txArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--madder)"/></marker></defs>
+<path d="M520.0,96.0 L520.0,118.0 L356.0,118.0 L356.0,140.0" style="fill:none;stroke:var(--verdigris);stroke-width:2"/>
+<path d="M492.0,198.0 L492.0,239.0 L478.0,239.0" style="fill:none;stroke:var(--verdigris);stroke-width:1.6"/>
+<path d="M404.0,252.0 L404.0,260.0" style="fill:none;stroke:var(--verdigris);stroke-width:1.4"/>
+<path d="M492.0,239.0 L492.0,341.0 L478.0,341.0" style="fill:none;stroke:var(--verdigris);stroke-width:1.6"/>
+<path d="M404.0,354.0 L404.0,362.0" style="fill:none;stroke:var(--verdigris);stroke-width:1.4"/>
+<path d="M520.0,96.0 L520.0,118.0 L684.0,118.0 L684.0,140.0" style="fill:none;stroke:var(--madder);stroke-width:2"/>
+<path d="M548.0,198.0 L548.0,239.0 L562.0,239.0" style="fill:none;stroke:var(--madder);stroke-width:1.6"/>
+<path d="M636.0,252.0 L636.0,260.0" style="fill:none;stroke:var(--madder);stroke-width:1.4"/>
+<path d="M792.0,252.0 L792.0,260.0" style="fill:none;stroke:var(--madder);stroke-width:1.4"/>
+<path d="M948.0,252.0 L948.0,260.0" style="fill:none;stroke:var(--madder);stroke-width:1.4"/>
+<path d="M548.0,239.0 L548.0,341.0 L562.0,341.0" style="fill:none;stroke:var(--madder);stroke-width:1.6"/>
+<path d="M636.0,354.0 L636.0,362.0" style="fill:none;stroke:var(--madder);stroke-width:1.4"/>
+<path d="M792.0,354.0 L792.0,362.0" style="fill:none;stroke:var(--madder);stroke-width:1.4"/>
+<path d="M548.0,341.0 L548.0,443.0 L562.0,443.0" style="fill:none;stroke:var(--madder);stroke-width:1.6"/>
+<path d="M636.0,456.0 L636.0,464.0" style="fill:none;stroke:var(--madder);stroke-width:1.4"/>
+<path d="M792.0,456.0 L792.0,464.0" style="fill:none;stroke:var(--madder);stroke-width:1.4"/>
+<path d="M948.0,456.0 L948.0,464.0" style="fill:none;stroke:var(--madder);stroke-width:1.4"/>
+<path d="M548.0,443.0 L548.0,545.0 L562.0,545.0" style="fill:none;stroke:var(--madder);stroke-width:1.6"/>
+<path d="M636.0,558.0 L636.0,566.0" style="fill:none;stroke:var(--madder);stroke-width:1.4"/>
+<path d="M792.0,558.0 L792.0,566.0" style="fill:none;stroke:var(--madder);stroke-width:1.4"/>
+<path d="M548.0,545.0 L548.0,647.0 L562.0,647.0" style="fill:none;stroke:var(--madder);stroke-width:1.6"/>
+<path d="M636.0,660.0 L636.0,668.0" style="fill:none;stroke:var(--madder);stroke-width:1.4"/>
+<path d="M17.0,754.0 L1023.0,754.0" style="fill:none;stroke:var(--ink);stroke-width:2"/>
+<path d="M172.3,859.0 L185.3,859.0" style="fill:none;stroke:var(--madder);stroke-width:1.8" marker-end="url(#txArr)"/>
+<path d="M342.7,859.0 L355.7,859.0" style="fill:none;stroke:var(--madder);stroke-width:1.8" marker-end="url(#txArr)"/>
+<path d="M513.0,859.0 L526.0,859.0" style="fill:none;stroke:var(--madder);stroke-width:1.8" marker-end="url(#txArr)"/>
+<path d="M683.3,859.0 L696.3,859.0" style="fill:none;stroke:var(--madder);stroke-width:1.8" marker-end="url(#txArr)"/>
+<path d="M853.7,859.0 L866.7,859.0" style="fill:none;stroke:var(--madder);stroke-width:1.8" marker-end="url(#txArr)"/>
+<rect x="320.0" y="18.0" width="400.0" height="78.0" rx="4" style="fill:var(--nav)"/>
+<rect x="325.0" y="23.0" width="390.0" height="68.0" rx="2" style="fill:none;stroke:var(--gold);stroke-width:1.2"/>
+<text x="520.0" y="60.3" text-anchor="middle" style="font-family:'Grenze Gotisch','UnifrakturMaguntia',Georgia,serif;font-size:36px;fill:var(--nav-ink);font-weight:600">Peoplehood</text>
+<text x="520.0" y="84.0" text-anchor="middle" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:14px;fill:var(--nav-soft)">what a population speaks, believes, builds, eats and keeps</text>
+<rect x="206.0" y="140.0" width="300.0" height="58.0" rx="4" style="fill:var(--paper-deep);stroke:var(--verdigris);stroke-width:2"/>
+<text x="356.0" y="168.1" text-anchor="middle" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:22px;fill:var(--verdigris);font-weight:600">Nature</text>
+<text x="356.0" y="187.3" text-anchor="middle" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:13px;fill:var(--soft)">received in body and land; settled at birth</text>
+<rect x="17.0" y="226.0" width="461.0" height="26.0" rx="3" style="fill:var(--paper);stroke:var(--verdigris);stroke-width:1.3"/>
+<path d="M23.0,248.0 H472.0" style="stroke:var(--gold);stroke-width:1.4;opacity:.8"/>
+<text x="466.0" y="244.9" text-anchor="end" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:17px;fill:var(--ink);font-weight:600">Ancestry</text>
+<rect x="330.0" y="260.0" width="148.0" height="52.0" rx="3" style="fill:var(--paper-deep);stroke:var(--edge);stroke-width:1"/>
+<rect x="330.0" y="260.0" width="4.0" height="52.0" rx="0" style="fill:var(--verdigris)"/>
+<text x="343.0" y="283.6" text-anchor="start" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:16.5px;fill:var(--ink);font-weight:600">Genetic descent</text>
+<text x="343.0" y="300.5" text-anchor="start" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12px;fill:var(--soft)">pairwise matrix · √FST</text>
+<rect x="17.0" y="328.0" width="461.0" height="26.0" rx="3" style="fill:var(--paper);stroke:var(--verdigris);stroke-width:1.3"/>
+<path d="M23.0,350.0 H472.0" style="stroke:var(--gold);stroke-width:1.4;opacity:.8"/>
+<text x="466.0" y="346.9" text-anchor="end" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:17px;fill:var(--ink);font-weight:600">Setting</text>
+<rect x="330.0" y="362.0" width="148.0" height="52.0" rx="3" style="fill:var(--paper-deep);stroke:var(--edge);stroke-width:1"/>
+<rect x="330.0" y="362.0" width="4.0" height="52.0" rx="0" style="fill:var(--verdigris)"/>
+<text x="343.0" y="385.6" text-anchor="start" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:16.5px;fill:var(--ink);font-weight:600">Geographic descent</text>
+<text x="343.0" y="402.5" text-anchor="start" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12px;fill:var(--soft)">biome &amp; realm · match</text>
+<rect x="534.0" y="140.0" width="300.0" height="58.0" rx="4" style="fill:var(--paper-deep);stroke:var(--madder);stroke-width:2"/>
+<text x="684.0" y="168.1" text-anchor="middle" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:22px;fill:var(--madder);font-weight:600">Nurture</text>
+<text x="684.0" y="187.3" text-anchor="middle" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:13px;fill:var(--soft)">inherited by practice; can be taken up or lost</text>
+<rect x="562.0" y="226.0" width="461.0" height="26.0" rx="3" style="fill:var(--paper);stroke:var(--madder);stroke-width:1.3"/>
+<path d="M568.0,248.0 H1017.0" style="stroke:var(--gold);stroke-width:1.4;opacity:.8"/>
+<text x="574.0" y="244.9" text-anchor="start" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:17px;fill:var(--ink);font-weight:600">Word &amp; learning</text>
+<rect x="562.0" y="260.0" width="148.0" height="52.0" rx="3" style="fill:var(--paper-deep);stroke:var(--edge);stroke-width:1"/>
+<rect x="562.0" y="260.0" width="4.0" height="52.0" rx="0" style="fill:var(--madder)"/>
+<text x="575.0" y="283.6" text-anchor="start" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:16.5px;fill:var(--ink);font-weight:600">Language</text>
+<text x="575.0" y="300.5" text-anchor="start" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12px;fill:var(--soft)">shares on a tree · EMD</text>
+<rect x="718.0" y="260.0" width="148.0" height="52.0" rx="3" style="fill:var(--paper-deep);stroke:var(--edge);stroke-width:1"/>
+<rect x="718.0" y="260.0" width="4.0" height="52.0" rx="0" style="fill:var(--madder)"/>
+<text x="731.0" y="283.6" text-anchor="start" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:16.5px;fill:var(--ink);font-weight:600">Script</text>
+<text x="731.0" y="300.5" text-anchor="start" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12px;fill:var(--soft)">category on a tree · EMD</text>
+<rect x="874.0" y="260.0" width="148.0" height="52.0" rx="3" style="fill:var(--paper-deep);stroke:var(--edge);stroke-width:1"/>
+<rect x="874.0" y="260.0" width="4.0" height="52.0" rx="0" style="fill:var(--madder)"/>
+<text x="887.0" y="283.6" text-anchor="start" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:16.5px;fill:var(--ink);font-weight:600">Learning</text>
+<text x="887.0" y="300.5" text-anchor="start" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12px;fill:var(--soft)">composite · range-scaled</text>
+<rect x="562.0" y="328.0" width="461.0" height="26.0" rx="3" style="fill:var(--paper);stroke:var(--madder);stroke-width:1.3"/>
+<path d="M568.0,350.0 H1017.0" style="stroke:var(--gold);stroke-width:1.4;opacity:.8"/>
+<text x="574.0" y="346.9" text-anchor="start" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:17px;fill:var(--ink);font-weight:600">Faith &amp; festival</text>
+<rect x="562.0" y="362.0" width="148.0" height="52.0" rx="3" style="fill:var(--paper-deep);stroke:var(--edge);stroke-width:1"/>
+<rect x="562.0" y="362.0" width="4.0" height="52.0" rx="0" style="fill:var(--madder)"/>
+<text x="575.0" y="385.6" text-anchor="start" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:16.5px;fill:var(--ink);font-weight:600">Confession</text>
+<text x="575.0" y="402.5" text-anchor="start" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12px;fill:var(--soft)">shares on a tree · EMD</text>
+<rect x="718.0" y="362.0" width="148.0" height="52.0" rx="3" style="fill:var(--paper-deep);stroke:var(--edge);stroke-width:1"/>
+<rect x="718.0" y="362.0" width="4.0" height="52.0" rx="0" style="fill:var(--madder)"/>
+<text x="731.0" y="385.6" text-anchor="start" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:16.5px;fill:var(--ink);font-weight:600">Festive calendar</text>
+<text x="731.0" y="402.5" text-anchor="start" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12px;fill:var(--soft)">holiday sets · Ruzicka</text>
+<rect x="562.0" y="430.0" width="461.0" height="26.0" rx="3" style="fill:var(--paper);stroke:var(--madder);stroke-width:1.3"/>
+<path d="M568.0,452.0 H1017.0" style="stroke:var(--gold);stroke-width:1.4;opacity:.8"/>
+<text x="574.0" y="448.9" text-anchor="start" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:17px;fill:var(--ink);font-weight:600">Law &amp; society</text>
+<rect x="562.0" y="464.0" width="148.0" height="52.0" rx="3" style="fill:var(--paper-deep);stroke:var(--edge);stroke-width:1"/>
+<rect x="562.0" y="464.0" width="4.0" height="52.0" rx="0" style="fill:var(--madder)"/>
+<text x="575.0" y="487.6" text-anchor="start" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:16.5px;fill:var(--ink);font-weight:600">Legal family</text>
+<text x="575.0" y="504.5" text-anchor="start" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12px;fill:var(--soft)">category on a tree · EMD</text>
+<rect x="718.0" y="464.0" width="148.0" height="52.0" rx="3" style="fill:var(--paper-deep);stroke:var(--edge);stroke-width:1"/>
+<rect x="718.0" y="464.0" width="4.0" height="52.0" rx="0" style="fill:var(--madder)"/>
+<text x="731.0" y="487.6" text-anchor="start" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:16.5px;fill:var(--ink);font-weight:600">Civic trust</text>
+<text x="731.0" y="504.5" text-anchor="start" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12px;fill:var(--soft)">2 measures · range-scaled</text>
+<rect x="874.0" y="464.0" width="148.0" height="52.0" rx="3" style="fill:var(--paper-deep);stroke:var(--edge);stroke-width:1"/>
+<rect x="874.0" y="464.0" width="4.0" height="52.0" rx="0" style="fill:var(--madder)"/>
+<text x="887.0" y="487.6" text-anchor="start" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:16.5px;fill:var(--ink);font-weight:600">Individualism</text>
+<text x="887.0" y="504.5" text-anchor="start" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12px;fill:var(--soft)">3 scales · range-scaled</text>
+<rect x="562.0" y="532.0" width="461.0" height="26.0" rx="3" style="fill:var(--paper);stroke:var(--madder);stroke-width:1.3"/>
+<path d="M568.0,554.0 H1017.0" style="stroke:var(--gold);stroke-width:1.4;opacity:.8"/>
+<text x="574.0" y="550.9" text-anchor="start" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:17px;fill:var(--ink);font-weight:600">Household</text>
+<rect x="562.0" y="566.0" width="148.0" height="52.0" rx="3" style="fill:var(--paper-deep);stroke:var(--edge);stroke-width:1"/>
+<rect x="562.0" y="566.0" width="4.0" height="52.0" rx="0" style="fill:var(--madder)"/>
+<text x="575.0" y="589.6" text-anchor="start" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:16.5px;fill:var(--ink);font-weight:600">Family &amp; kinship</text>
+<text x="575.0" y="606.5" text-anchor="start" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12px;fill:var(--soft)">composite · range-scaled</text>
+<rect x="718.0" y="566.0" width="148.0" height="52.0" rx="3" style="fill:var(--paper-deep);stroke:var(--edge);stroke-width:1"/>
+<rect x="718.0" y="566.0" width="4.0" height="52.0" rx="0" style="fill:var(--madder)"/>
+<text x="731.0" y="589.6" text-anchor="start" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:16.5px;fill:var(--ink);font-weight:600">Foodways</text>
+<text x="731.0" y="606.5" text-anchor="start" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12px;fill:var(--soft)">4 compositions · Hellinger</text>
+<rect x="562.0" y="634.0" width="461.0" height="26.0" rx="3" style="fill:var(--paper);stroke:var(--madder);stroke-width:1.3"/>
+<path d="M568.0,656.0 H1017.0" style="stroke:var(--gold);stroke-width:1.4;opacity:.8"/>
+<text x="574.0" y="652.9" text-anchor="start" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:17px;fill:var(--ink);font-weight:600">Art</text>
+<rect x="562.0" y="668.0" width="148.0" height="52.0" rx="3" style="fill:var(--paper-deep);stroke:var(--edge);stroke-width:1"/>
+<rect x="562.0" y="668.0" width="4.0" height="52.0" rx="0" style="fill:var(--madder)"/>
+<text x="575.0" y="691.6" text-anchor="start" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:16.5px;fill:var(--ink);font-weight:600">Architecture</text>
+<text x="575.0" y="708.5" text-anchor="start" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12px;fill:var(--soft)">category · fixed table</text>
+<rect x="17.0" y="448.0" width="461.0" height="272.0" rx="3" style="fill:var(--paper);stroke:var(--gold);stroke-width:1.4"/>
+<rect x="17.0" y="448.0" width="4.0" height="272.0" rx="0" style="fill:var(--gold)"/>
+<text x="33.0" y="478.4" text-anchor="start" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:17px;fill:var(--ink);font-weight:600">Regions compared</text>
+<text x="33.0" y="497.0" text-anchor="start" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:14px;fill:var(--soft)">56 units, drawn by cultural region rather than by state:</text>
+<text x="33.0" y="515.0" text-anchor="start" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:14px;fill:var(--soft)">Bavaria, Swabia, the Rhineland and North Germany;</text>
+<text x="33.0" y="533.0" text-anchor="start" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:14px;fill:var(--soft)">North Italy, the Mezzogiorno and Sardinia; Bohemia;</text>
+<text x="33.0" y="551.0" text-anchor="start" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:14px;fill:var(--soft)">Galicia; Ulster; Québec; the settler societies; Israel</text>
+<text x="33.0" y="569.0" text-anchor="start" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:14px;fill:var(--soft)">and the Ashkenazi diaspora; and Latin America as</text>
+<text x="33.0" y="587.0" text-anchor="start" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:14px;fill:var(--soft)">Southern Cone, Brazil, and Mesoamerica &amp; Andes.</text>
+<text x="33.0" y="605.0" text-anchor="start" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:14px;fill:var(--soft)">Every pair is compared: 1,540 pairs.</text>
+<rect x="17.0" y="822.0" width="154.3" height="74.0" rx="3" style="fill:var(--paper-deep);stroke:var(--edge);stroke-width:1"/>
+<text x="94.2" y="837.5" text-anchor="middle" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:15px;fill:var(--madder);font-weight:600">1</text>
+<text x="94.2" y="857.9" text-anchor="middle" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:17px;fill:var(--ink);font-weight:600">One scale</text>
+<text x="94.2" y="875.0" text-anchor="middle" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12.5px;fill:var(--soft)">each pair of regions gets</text>
+<text x="94.2" y="891.0" text-anchor="middle" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12.5px;fill:var(--soft)">a distance from 0 to 1</text>
+<rect x="187.3" y="822.0" width="154.3" height="74.0" rx="3" style="fill:var(--paper-deep);stroke:var(--edge);stroke-width:1"/>
+<text x="264.5" y="837.5" text-anchor="middle" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:15px;fill:var(--madder);font-weight:600">2</text>
+<text x="264.5" y="857.9" text-anchor="middle" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:17px;fill:var(--ink);font-weight:600">Equal spread</text>
+<text x="264.5" y="875.0" text-anchor="middle" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12.5px;fill:var(--soft)">each divided by its own</text>
+<text x="264.5" y="891.0" text-anchor="middle" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12.5px;fill:var(--soft)">standard deviation</text>
+<rect x="357.7" y="822.0" width="154.3" height="74.0" rx="3" style="fill:var(--paper-deep);stroke:var(--edge);stroke-width:1"/>
+<text x="434.8" y="837.5" text-anchor="middle" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:15px;fill:var(--madder);font-weight:600">3</text>
+<text x="434.8" y="857.9" text-anchor="middle" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:17px;fill:var(--ink);font-weight:600">Shared voice</text>
+<text x="434.8" y="875.0" text-anchor="middle" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12.5px;fill:var(--soft)">correlated measures</text>
+<text x="434.8" y="891.0" text-anchor="middle" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12.5px;fill:var(--soft)">split one weight</text>
+<rect x="528.0" y="822.0" width="154.3" height="74.0" rx="3" style="fill:var(--paper-deep);stroke:var(--edge);stroke-width:1"/>
+<text x="605.2" y="837.5" text-anchor="middle" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:15px;fill:var(--madder);font-weight:600">4</text>
+<text x="605.2" y="857.9" text-anchor="middle" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:17px;fill:var(--ink);font-weight:600">Combine</text>
+<text x="605.2" y="875.0" text-anchor="middle" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12.5px;fill:var(--soft)">weighted mean; gaps</text>
+<text x="605.2" y="891.0" text-anchor="middle" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12.5px;fill:var(--soft)">shared, never guessed</text>
+<rect x="698.3" y="822.0" width="154.3" height="74.0" rx="3" style="fill:var(--paper-deep);stroke:var(--edge);stroke-width:1"/>
+<text x="775.5" y="837.5" text-anchor="middle" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:15px;fill:var(--madder);font-weight:600">5</text>
+<text x="775.5" y="857.9" text-anchor="middle" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:17px;fill:var(--ink);font-weight:600">Cluster</text>
+<text x="775.5" y="875.0" text-anchor="middle" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12.5px;fill:var(--soft)">average linkage, 300</text>
+<text x="775.5" y="891.0" text-anchor="middle" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12.5px;fill:var(--soft)">resamples → consensus</text>
+<rect x="868.7" y="822.0" width="154.3" height="74.0" rx="3" style="fill:var(--paper-deep);stroke:var(--edge);stroke-width:1"/>
+<text x="945.8" y="837.5" text-anchor="middle" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:15px;fill:var(--madder);font-weight:600">6</text>
+<text x="945.8" y="857.9" text-anchor="middle" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:17px;fill:var(--ink);font-weight:600">Outliers &amp; support</text>
+<text x="945.8" y="875.0" text-anchor="middle" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12.5px;fill:var(--soft)">extreme units set aside;</text>
+<text x="945.8" y="891.0" text-anchor="middle" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12.5px;fill:var(--soft)">support shown per region</text>
+<text x="520.0" y="786.0" text-anchor="middle" style="font-family:'EB Garamond',Garamond,Georgia,serif;font-size:21px;fill:var(--ink);font-weight:600">From distances to commonwealths</text>
+<text x="520.0" y="806.0" text-anchor="middle" style="font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:13.5px;fill:var(--soft)">the same steps for every pair of regions, then clustering</text>
+</svg>
