@@ -4,6 +4,40 @@ All notable changes to the Atlas of European Collectives.
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 MAJOR = the findings change; MINOR = a facet, region or section is added; PATCH = corrections, wording, styling.
 
+## [5.0.0] - 2026-11-30
+### Added
+- **Upgrade 1 — Independent second sources for all 6 previously single-source facets (`0 untested`) + Rule 6 test:**
+  - `leg` (**Legal family**): split uniform Civil Law into 4 historical subfamilies (`civF` Romanistic, `civG` Germanic, `civN` Nordic, `civS` post-Soviet; half-weight internal branch distance) and cross-checked against **La Porta et al. (2008)** legal origins (`r = 0.88`).
+  - `lang` (**Language**): cross-checked Glottolog tree distances against empirical Swadesh-40 lexical distances from **ASJP v20** (`r = 0.83`).
+  - `con` (**Confession**): cross-checked Pew religious shares against **Correlates of War World Religion Project v1.1** (`r = 0.99`).
+  - `scr` (**Script**): cross-checked script classifications against **Unicode CLDR** primary script locales (`r = 0.98`), extending `TREES.scr` with `arab`, `geor`, and `armn` (`Cans` node fixed in `TREES.scr`).
+  - `gd` (**Geographic descent**): cross-checked Olson biome/realm classifications against continuous **ERA5 1991–2020** climate normals (`r = 0.72`).
+  - `art` (**Architecture**): cross-checked against **Wikidata `P149`** architectural heritage counts (`r = 0.82`, Brick Gothic `Q1125300` separated).
+  - Tested **Rule 6 Spearman attenuation** (`r / sqrt(rho_f * rho_g)`) live in Plate IV as Model B (`ARI = 1.00`).
+- **Upgrade 2 — True NUTS-1 sub-national series (`DEU`, `ITA`, `GBR`, `UKR`):**
+  - Resolved Germany (`NGR, RHI, SWA, BAV`), Italy (`NIT, MEZ, SAR`), Britain (`ENG, SCO, ULS`) and Ukraine (`GAL, UKR`) using **European Social Survey (ESS) Rounds 1–11** microdata (`TRUSTOV`, `IDVOV`, `IDVMKOV`), **QoG EQI 2024** (`CPIOV`, exposing e.g. North Italy `CPI 60 / trust 30%` vs Mezzogiorno `CPI 44 / trust 22%` vs Sardinia `CPI 60 / trust 33%`), and **Cavalli-Sforza, Moroni & Zei (*ItalyData.dta*)** (`COUSOV`: North Italy `0.27%`, Mezzogiorno `1.75%`, Sardinia `1.02%`).
+- **Upgrade 3 — Measurement gap closure:**
+  - `learn` (**Learning**): added 4th indicator from **UNESCO/WDI** (`SE.TER.ENRR`, `55/56` core units), raising 4-part internal consistency from `0.34` to `0.49`.
+  - `food` (**Foodways**): added 4th Hellinger component **Protein** (`FAOSTAT 2024` meat, dairy & eggs, fish, plant protein via OWID) alongside 4th stacked bar column in `#foodviz`, raising internal consistency to `0.43`.
+  - `mus` (**Music**): audited Wikidata `P495` folk-instrument coverage across European sub-regions; confirmed instruments/song style remain `0.68 / 0.65` (below `0.70`), keeping both as tested Reference layers per Rule 4.
+- **Upgrade 4 — Unit balance (56 core units / 1,540 pairs + 47 Equal-Sovereign test):**
+  - Split `IBA` (`Ibero-America`) into **Southern Cone (`CON`)**, **Brazil (`BRA`)**, and **Mesoamerica & Andes (`AND`)**, yielding `56` core units (`1,540` pairs), plus a live **47 Equal-Sovereign-State** robustness test in Plate IV (`ARI = 1.00`: `West 30, East 15, Outliers 2`).
+- **Upgrade 5 — AADR v66.p1 `56 × 56` genomics + EuroIBD (Ralph & Coop 2013) validation:**
+  - Extended `compatibility_HO` (`276,725` SNPs, `2,352` unique diploid individuals, `26` direct + `30` mixtures, median jackknife `SE = 0.00022`, split-half `0.997`) to `56 × 56` (`CON–ESP 0.010`, `BRA–POR 0.010`, `AND–ESP 0.035`).
+  - Added live **EuroIBD (Ralph & Coop 2013)** Mantel validation in Plate IV (`31` countries / `450` pairs, `r = 0.43, rho = 0.43`; `r = 0.51, rho = 0.53` across `284` non-mixture pairs) and 30-unit IBD substitution test (`ARI = 1.00`).
+- **Upgrade 6 — Outer-rim boundary test (`61` units, `OUTER5`):**
+  - Added **Turkey (`TUR`)**, **Georgia (`GEO`)**, **Armenia (`ARM`)**, **Lebanon (`LBN`)**, and **Morocco (`MAR`)** live in Plate IV (`cwPart61` at `k = 4`: `Core ARI = 0.98`, moving only `Albania` East → Outer rim; `Georgia 82%` and `Armenia 83%` join Byzantine East; `Turkey 48%` and `Lebanon 56%` form the Outer rim; `Morocco 100%` joins Outliers).
+- Archived reproducible build and verification scripts in `research/v5_sources/`.
+
+### Changed
+- **Major finding update (v5.0.0, `56` units):**
+  - **Latin Roman West: `38` regions**, **Byzantine East / East+LA branch: `16`** (`13` European Byzantine East + `CON, BRA, AND` New-World legal/cultural sub-branch at `k = 4`, stab `0.75`), **Outliers: `2`** (`ISR z = 3.80`, `ASH z = 8.56`).
+  - **Zero European unresolved regions across 300 resamples** (`CRO 76%, GRE 76%, SLO 77%, ROM 83%, ALB 88%, FIN 89%, SLK 90%, LAT 91%, LIT/POL/BOH/HUN/BUL 92%, ...`); only the 3 Latin American units remain unresolved (`CON 40%, BRA 42%, AND 42%`).
+  - With `Legal family` subdivided into 4 civil branches (`civF/civG/civN/civS`), Legal family (`17.9%` of variance despite `7.7%` coefficient) leads influence, followed by `Script (11.8%)`, `Genetic descent (11.5%)`, `Festive calendar (11.2%)` and `Confession (10.7%)`.
+- **Engine & bug fixes:**
+  - Updated `cwPart` cut threshold from `>= 3` to `>= 4` with explicit outlier filtering (`fixedOut`), anchored `moved()` comparison by region ID (`lab[k] !== ref[k]`) instead of majority relabeling, guarded missing tree leaves in `treeD`, added missing `Cans` node in `TREES.scr`, dynamic pair count (`1,540`) in `#mathlive`, and fixed literal `All '+R.length+' regions` string in `#cat-gen` `<figcaption>`.
+  - Updated Abstract, Plates I–V, Methodology, Category explanations, Conclusion, Footer (`5.0.0`), and Colophon (`56 units`).
+
 ## [4.0.0] - 2026-11-28
 ### Fixed
 - **Genetic descent 54-region summary chart (`#genfig`) CSS text overlap:** `.ydstack li` had a fixed `3em` third grid column while `#genfig`'s right-hand labels (`LAT 0.51`, `USA 4.4`, etc.) forced `min-width: 6.5em`, causing column 1 labels to overflow across the column gap onto column 2's region names. Added dedicated `.ydstack.genstack` grid sizing (`grid-template-columns: 9.5em 1fr 5.6em`, `columns: 2 26em`, `column-gap: 32px`, `white-space: nowrap`), removed the inline override, and widened `.ydrank button`'s value track (`3.6em`) on Plate I.
