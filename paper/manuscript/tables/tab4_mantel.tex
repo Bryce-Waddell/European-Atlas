@@ -1,0 +1,27 @@
+\begin{table}[!htbp]
+\centering
+\begin{threeparttable}
+\caption{Mantel and Partial Mantel Matrix Correlations Controlling for Log Great-Circle Distance (1,000 Permutations)}
+\label{tab:mantel}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}p{3.9cm}cccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{All 53 Core Units (1,378 pairs)} & \multicolumn{4}{c}{46 Homeland Europe (1,035 pairs)} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9}
+Distance Matrix Pair & $r$ & $p$ & $r\mid\ln\text{km}$ & $p$ & $r$ & $p$ & $r\mid\ln\text{km}$ & $p$ \\
+\midrule
+Nature (2) vs.\ Nurture (12, RED) & 0.376 & $\le 0.001$ & 0.299 & 0.006 & 0.327 & $\le 0.001$ & 0.046 & 0.274 \\
+Nature (2) vs.\ Nurture (12, Equal) & 0.355 & 0.003 & 0.306 & 0.006 & 0.314 & $\le 0.001$ & 0.057 & 0.253 \\
+Genetics ($\sqrt{F_{\mathrm{ST}}}$) vs.\ Nurture (12, RED) & 0.490 & $\le 0.001$ & 0.438 & $\le 0.001$ & 0.397 & $\le 0.001$ & 0.094 & 0.136 \\
+Genetics ($\sqrt{F_{\mathrm{ST}}}$) vs.\ Geographic desc. & 0.451 & $\le 0.001$ & 0.350 & 0.003 & 0.489 & $\le 0.001$ & 0.385 & 0.002 \\
+Genetics ($\sqrt{F_{\mathrm{ST}}}$) vs.\ $\ln(1+\text{km})$ & 0.568 & $\le 0.001$ & --- & --- & 0.613 & $\le 0.001$ & --- & --- \\
+Nurture (12, RED) vs.\ $\ln(1+\text{km})$ & 0.248 & 0.023 & --- & --- & 0.547 & $\le 0.001$ & --- & --- \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} One-tailed permutation $p$-values from 1,000 simultaneous row/column permutations (Smouse, Long \& Sokal 1986). Homeland European units ($n=46$) exclude overseas settler societies (\texttt{USA, CAN, QUE, AUS, NZL}) and Hebraic populations (\texttt{ISR, ASH}). Within Europe proper, controlling for log great-circle distance eliminates the statistical significance of both Nature--Nurture ($r = 0.046$, $p = 0.274$) and Genetics--Nurture ($r = 0.094$, $p = 0.136$) correspondence. Across all 53 units, partial correlations remain strong ($r = 0.438$, $p \le 0.001$) because overseas settler and diaspora populations jointly transported ancestry and institutions across oceans.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

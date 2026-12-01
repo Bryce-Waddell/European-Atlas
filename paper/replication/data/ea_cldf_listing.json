@@ -1,0 +1,146 @@
+[
+  {
+    "name": ".gitattributes",
+    "path": "cldf/.gitattributes",
+    "sha": "087aab7a2f890a35098e978b886255afe9cfd3f9",
+    "size": 19,
+    "url": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/contents/cldf/.gitattributes?ref=main",
+    "html_url": "https://github.com/D-PLACE/dplace-dataset-ea/blob/main/cldf/.gitattributes",
+    "git_url": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/git/blobs/087aab7a2f890a35098e978b886255afe9cfd3f9",
+    "download_url": "https://raw.githubusercontent.com/D-PLACE/dplace-dataset-ea/main/cldf/.gitattributes",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/contents/cldf/.gitattributes?ref=main",
+      "git": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/git/blobs/087aab7a2f890a35098e978b886255afe9cfd3f9",
+      "html": "https://github.com/D-PLACE/dplace-dataset-ea/blob/main/cldf/.gitattributes"
+    }
+  },
+  {
+    "name": "README.md",
+    "path": "cldf/README.md",
+    "sha": "6583eabf8aba40dd9b6970022b8beaffa3e0910b",
+    "size": 8483,
+    "url": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/contents/cldf/README.md?ref=main",
+    "html_url": "https://github.com/D-PLACE/dplace-dataset-ea/blob/main/cldf/README.md",
+    "git_url": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/git/blobs/6583eabf8aba40dd9b6970022b8beaffa3e0910b",
+    "download_url": "https://raw.githubusercontent.com/D-PLACE/dplace-dataset-ea/main/cldf/README.md",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/contents/cldf/README.md?ref=main",
+      "git": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/git/blobs/6583eabf8aba40dd9b6970022b8beaffa3e0910b",
+      "html": "https://github.com/D-PLACE/dplace-dataset-ea/blob/main/cldf/README.md"
+    }
+  },
+  {
+    "name": "StructureDataset-metadata.json",
+    "path": "cldf/StructureDataset-metadata.json",
+    "sha": "1cbb7ff2d0119471de6162bfe23b1278a8d745b2",
+    "size": 18048,
+    "url": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/contents/cldf/StructureDataset-metadata.json?ref=main",
+    "html_url": "https://github.com/D-PLACE/dplace-dataset-ea/blob/main/cldf/StructureDataset-metadata.json",
+    "git_url": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/git/blobs/1cbb7ff2d0119471de6162bfe23b1278a8d745b2",
+    "download_url": "https://raw.githubusercontent.com/D-PLACE/dplace-dataset-ea/main/cldf/StructureDataset-metadata.json",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/contents/cldf/StructureDataset-metadata.json?ref=main",
+      "git": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/git/blobs/1cbb7ff2d0119471de6162bfe23b1278a8d745b2",
+      "html": "https://github.com/D-PLACE/dplace-dataset-ea/blob/main/cldf/StructureDataset-metadata.json"
+    }
+  },
+  {
+    "name": "codes.csv",
+    "path": "cldf/codes.csv",
+    "sha": "d745e1070ca762e164ec4d34e85322c41d214593",
+    "size": 82138,
+    "url": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/contents/cldf/codes.csv?ref=main",
+    "html_url": "https://github.com/D-PLACE/dplace-dataset-ea/blob/main/cldf/codes.csv",
+    "git_url": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/git/blobs/d745e1070ca762e164ec4d34e85322c41d214593",
+    "download_url": "https://raw.githubusercontent.com/D-PLACE/dplace-dataset-ea/main/cldf/codes.csv",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/contents/cldf/codes.csv?ref=main",
+      "git": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/git/blobs/d745e1070ca762e164ec4d34e85322c41d214593",
+      "html": "https://github.com/D-PLACE/dplace-dataset-ea/blob/main/cldf/codes.csv"
+    }
+  },
+  {
+    "name": "data.csv",
+    "path": "cldf/data.csv",
+    "sha": "4090bad8865b7bafd1a190e4381be1ae1a18642f",
+    "size": 13889550,
+    "url": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/contents/cldf/data.csv?ref=main",
+    "html_url": "https://github.com/D-PLACE/dplace-dataset-ea/blob/main/cldf/data.csv",
+    "git_url": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/git/blobs/4090bad8865b7bafd1a190e4381be1ae1a18642f",
+    "download_url": "https://raw.githubusercontent.com/D-PLACE/dplace-dataset-ea/main/cldf/data.csv",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/contents/cldf/data.csv?ref=main",
+      "git": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/git/blobs/4090bad8865b7bafd1a190e4381be1ae1a18642f",
+      "html": "https://github.com/D-PLACE/dplace-dataset-ea/blob/main/cldf/data.csv"
+    }
+  },
+  {
+    "name": "requirements.txt",
+    "path": "cldf/requirements.txt",
+    "sha": "f40a820e520b37a036bf539b7942371345d02481",
+    "size": 1402,
+    "url": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/contents/cldf/requirements.txt?ref=main",
+    "html_url": "https://github.com/D-PLACE/dplace-dataset-ea/blob/main/cldf/requirements.txt",
+    "git_url": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/git/blobs/f40a820e520b37a036bf539b7942371345d02481",
+    "download_url": "https://raw.githubusercontent.com/D-PLACE/dplace-dataset-ea/main/cldf/requirements.txt",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/contents/cldf/requirements.txt?ref=main",
+      "git": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/git/blobs/f40a820e520b37a036bf539b7942371345d02481",
+      "html": "https://github.com/D-PLACE/dplace-dataset-ea/blob/main/cldf/requirements.txt"
+    }
+  },
+  {
+    "name": "societies.csv",
+    "path": "cldf/societies.csv",
+    "sha": "61c120ff6f1e9755f04be992426da7ded59bf8e3",
+    "size": 172083,
+    "url": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/contents/cldf/societies.csv?ref=main",
+    "html_url": "https://github.com/D-PLACE/dplace-dataset-ea/blob/main/cldf/societies.csv",
+    "git_url": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/git/blobs/61c120ff6f1e9755f04be992426da7ded59bf8e3",
+    "download_url": "https://raw.githubusercontent.com/D-PLACE/dplace-dataset-ea/main/cldf/societies.csv",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/contents/cldf/societies.csv?ref=main",
+      "git": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/git/blobs/61c120ff6f1e9755f04be992426da7ded59bf8e3",
+      "html": "https://github.com/D-PLACE/dplace-dataset-ea/blob/main/cldf/societies.csv"
+    }
+  },
+  {
+    "name": "sources.bib",
+    "path": "cldf/sources.bib",
+    "sha": "141b1aebbc1d16e5e6cc7f19fd404287a26bf6f3",
+    "size": 996402,
+    "url": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/contents/cldf/sources.bib?ref=main",
+    "html_url": "https://github.com/D-PLACE/dplace-dataset-ea/blob/main/cldf/sources.bib",
+    "git_url": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/git/blobs/141b1aebbc1d16e5e6cc7f19fd404287a26bf6f3",
+    "download_url": "https://raw.githubusercontent.com/D-PLACE/dplace-dataset-ea/main/cldf/sources.bib",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/contents/cldf/sources.bib?ref=main",
+      "git": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/git/blobs/141b1aebbc1d16e5e6cc7f19fd404287a26bf6f3",
+      "html": "https://github.com/D-PLACE/dplace-dataset-ea/blob/main/cldf/sources.bib"
+    }
+  },
+  {
+    "name": "variables.csv",
+    "path": "cldf/variables.csv",
+    "sha": "7b54c09a4fdb130ebba10aaa720b1b086c25d775",
+    "size": 30030,
+    "url": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/contents/cldf/variables.csv?ref=main",
+    "html_url": "https://github.com/D-PLACE/dplace-dataset-ea/blob/main/cldf/variables.csv",
+    "git_url": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/git/blobs/7b54c09a4fdb130ebba10aaa720b1b086c25d775",
+    "download_url": "https://raw.githubusercontent.com/D-PLACE/dplace-dataset-ea/main/cldf/variables.csv",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/contents/cldf/variables.csv?ref=main",
+      "git": "https://api.github.com/repos/D-PLACE/dplace-dataset-ea/git/blobs/7b54c09a4fdb130ebba10aaa720b1b086c25d775",
+      "html": "https://github.com/D-PLACE/dplace-dataset-ea/blob/main/cldf/variables.csv"
+    }
+  }
+]

@@ -1,0 +1,46 @@
+\begin{table}[!htbp]
+\centering
+\begin{threeparttable}
+\caption{Complete 53-Unit Directory: Macro-Cluster Assignment, Bootstrap Support, Silhouette Width, and Outlier $z$-Score (M3a)}
+\label{tab:units_all}
+\tiny
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}llcccc|llcccc@{}}
+\toprule
+Code & Region & Cluster & Supp. & Sil. & $z$ & Code & Region & Cluster & Supp. & Sil. & $z$ \\
+\midrule
+\texttt{FRA} & France & West & 100\% & 0.38 & -0.50 & \texttt{ISL} & Iceland & West & 80\% & 0.21 & 1.23 \\
+\texttt{BEL} & Belgium & West & 99\% & 0.42 & -0.90 & \texttt{FIN} & Finland & West & 73\% & 0.27 & 2.31 \\
+\texttt{LUX} & Luxembourg & West & 99\% & 0.30 & -0.28 & \texttt{EST} & Estonia & West & 65\% & 0.18 & -0.09 \\
+\texttt{NOR} & Norway & West & 99\% & 0.40 & -0.12 & \texttt{HUN} & Hungary & West & 64\% & 0.14 & 0.24 \\
+\texttt{SWE} & Sweden & West & 99\% & 0.46 & -0.41 & \texttt{LIT} & Lithuania & West & 64\% & 0.17 & -0.52 \\
+\texttt{DEN} & Denmark & West & 99\% & 0.45 & -0.07 & \texttt{LAT} & Latvia & West & 63\% & 0.11 & -0.25 \\
+\texttt{IRL} & Ireland & West & 99\% & 0.38 & -0.35 & \texttt{POL} & Poland & West & 63\% & 0.10 & -0.54 \\
+\texttt{ULS} & Ulster & West & 99\% & 0.37 & -0.36 & \texttt{BOH} & Bohemia & West & 63\% & 0.26 & -0.90 \\
+\texttt{SCO} & Scotland & West & 99\% & 0.44 & -0.65 & \texttt{SLK} & Slovakia & West & 63\% & 0.03 & -0.46 \\
+\texttt{ENG} & England and Wales & West & 99\% & 0.44 & 0.00 & \texttt{SLO} & Slovenia & West & 54\% & 0.03 & -0.52 \\
+\texttt{NLD} & Netherlands & West & 99\% & 0.43 & -0.55 & \texttt{CRO} & Croatia & West & 53\% & -0.10 & -0.62 \\
+\texttt{NGR} & North Germany & West & 99\% & 0.47 & -1.31 & \texttt{BOS} & Bosnia & East & 92\% & 0.40 & 1.90 \\
+\texttt{RHI} & Rhineland & West & 99\% & 0.47 & -1.25 & \texttt{MAC} & Macedonia & East & 92\% & 0.43 & 1.44 \\
+\texttt{SWA} & Swabia & West & 99\% & 0.47 & -1.17 & \texttt{MOL} & Moldova & East & 92\% & 0.33 & 1.34 \\
+\texttt{BAV} & Bavaria & West & 99\% & 0.47 & -1.22 & \texttt{SRB} & Serbia & East & 91\% & 0.41 & 0.66 \\
+\texttt{SUI} & Switzerland & West & 99\% & 0.44 & -0.80 & \texttt{BUL} & Bulgaria & East & 91\% & 0.35 & 0.56 \\
+\texttt{AUT} & Austria & West & 99\% & 0.44 & -1.04 & \texttt{RUS} & Russia & East & 90\% & 0.35 & 1.41 \\
+\texttt{USA} & United States & West & 99\% & 0.24 & 1.04 & \texttt{BLR} & Belarus & East & 90\% & 0.31 & 0.90 \\
+\texttt{CAN} & English Canada & West & 99\% & 0.30 & 0.40 & \texttt{GAL} & Galicia (Ukraine) & East & 90\% & 0.24 & 0.32 \\
+\texttt{AUS} & Australia & West & 99\% & 0.31 & 0.69 & \texttt{UKR} & Ukraine & East & 90\% & 0.37 & 0.66 \\
+\texttt{NZL} & New Zealand & West & 99\% & 0.32 & 1.16 & \texttt{MNE} & Montenegro & East & 89\% & 0.42 & 1.96 \\
+\texttt{QUE} & Qu\'{e}bec & West & 98\% & 0.31 & -0.30 & \texttt{GRE} & Greece & East & 78\% & 0.20 & 2.63 \\
+\texttt{NIT} & North Italy & West & 96\% & 0.31 & -0.17 & \texttt{ALB} & Albania & East & 77\% & 0.29 & 3.12 \\
+\texttt{ESP} & Spain & West & 93\% & 0.30 & 0.80 & \texttt{ROM} & Romania & East & 66\% & 0.13 & 0.25 \\
+\texttt{MEZ} & Mezzogiorno & West & 93\% & 0.22 & 0.68 & \texttt{ISR} & Israel & Hebraic & 100\% & 0.02 & 4.35 \\
+\texttt{SAR} & Sardinia & West & 93\% & 0.25 & 0.77 & \texttt{ASH} & Ashkenazim & Hebraic & 100\% & 0.29 & 7.95 \\
+\texttt{POR} & Portugal & West & 92\% & 0.19 & 0.67 &  & & & & &  \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} Supp.\ is the share of 300 facet-resampling bootstrap draws placing the unit in its headline macro-cluster (outliers \texttt{ISR} and \texttt{ASH} are set aside at $z > 3.5$). Minimum non-outlier bootstrap support is 53\% (Croatia); zero units are unresolved ($<50\%$).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
