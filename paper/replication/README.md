@@ -8,7 +8,7 @@
 
 ## 1. Overview
 
-This replication package regenerates every empirical statistic, test, table (Tables 1–7 and Appendix Table A1), and vector PDF figure (Figures 1–6) reported in *Genetic, Geographic, and Cultural Differentiation Across European and European-Derived Populations: A Meta-Analysis* using zero-dependency Node.js (`v24.19.0`, standard built-in `fs`/`vm`/`zlib` modules only) and compiles the full PDF manuscript via `pdflatex` + `bibtex`.
+This replication package regenerates every empirical statistic, test, table (Tables 1–7 and Appendix Table A1), and vector PDF figure (Figures 1–7) reported in *Genetic, Geographic, and Cultural Differentiation Across European and European-Derived Populations: A Meta-Analysis* using zero-dependency Node.js (`v24.19.0`, standard built-in `fs`/`vm`/`zlib` modules only) and compiles the full PDF manuscript via `pdflatex` + `bibtex`.
 
 ---
 

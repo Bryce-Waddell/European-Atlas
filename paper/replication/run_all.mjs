@@ -732,6 +732,10 @@ const scatterPairs = PAIRS.map(([i, j]) => {
   return { i: codes[i], j: codes[j], gen: dM3a.gen[i][j], nur: M_nurRed.M0[i][j], lnKm: lnKmM[i][j], type };
 });
 
+const sub58_4 = cutTree(M58.TREE, 4).map((g, gi) => ({ id: gi + 1, n: g.m.length, codes: g.m.map(k => codes58[k]) }));
+const sub58_5 = cutTree(M58.TREE, 5).map((g, gi) => ({ id: gi + 1, n: g.m.length, codes: g.m.map(k => codes58[k]) }));
+const sub58_6 = cutTree(M58.TREE, 6).map((g, gi) => ({ id: gi + 1, n: g.m.length, codes: g.m.map(k => codes58[k]) }));
+
 const results = {
   meta: { nCore: N, nPairs: PAIRS.length, nOuter: 5, primaryModel: "M3a", facList: FAC14, generatedAt: new Date().toISOString() },
   codes, names,
@@ -759,7 +763,15 @@ const results = {
   robustness,
   lofoList,
   outerTable,
-  M58: { sil: M58.SIL.avg, coph: M58.coph, ariCore51: ari58Core51, outliers: M58.OUT0.map(k => ({ code: codes58[k], z: M58.z[k] })), groups: M58.CWP.groups.map(g => g.map(k => codes58[k])) },
+  M58: {
+    sil: M58.SIL.avg, coph: M58.coph, effN: M58.effN, exact: M58.exact,
+    ariCore51: ari58Core51,
+    outliers: M58.OUT0.map(k => ({ code: codes58[k], z: M58.z[k] })),
+    groups: M58.CWP.groups.map(g => g.map(k => codes58[k])),
+    sub4: sub58_4, sub5: sub58_5, sub6: sub58_6,
+    INF: M58.INF, SILK: M58.SILK,
+    units: idx58.map(k => ({ code: codes58[k], name: all58[k][1], cw: M58.CWP.lab[k], supp: M58.SUPP[k], sil: M58.SIL.per[k], z: M58.z[k] })),
+  },
   scatterPairs,
 };
 

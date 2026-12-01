@@ -706,3 +706,183 @@ const unitMap = Object.fromEntries(RES.M3a.units.map(u => [u.code, u]));
 
   pdf.savePDF("paper/manuscript/figures/fig6_pcoa_space.pdf");
 }
+
+// =========================================================================
+// FIGURE 7: Broader 58-Unit Circum-Mediterranean & Caucasus Map + z-Score Shift
+// =========================================================================
+{
+  const pdf = new PDFCanvas(7.0, 4.75);
+  pdf.fillRGB(0.1, 0.1, 0.1);
+  pdf.text("Broader 58-Unit Frame: Circum-Mediterranean & Caucasus Map (k=4) and Outlier Shift", 18, 17, 9.8, { bold: true });
+  pdf.fillRGB(0.35, 0.35, 0.35);
+  pdf.text("Adding 5 outer-rim neighbours (TUR, GEO, ARM, LBN, MAR) yields 4 branches (sil=0.287, coph=0.849) and drops Israel below z=3.5 (4.35 -> 2.73).", 18, 28, 7.1);
+
+  // Assign 58-unit k=4 branch class: 0=Latin West (38), 1=Byzantine-Caucasus East (14), 2=Med/Levantine Rim (5), 3=ASH Outlier (1)
+  const k4Map = {};
+  RES.M58.sub4.forEach(g => {
+    let cls = 0;
+    if (g.codes.includes("ASH")) cls = 3;
+    else if (g.codes.includes("TUR")) cls = 2;
+    else if (g.codes.includes("RUS")) cls = 1;
+    else cls = 0;
+    g.codes.forEach(c => { k4Map[c] = cls; });
+  });
+  const FILL58 = {
+    0: [0.82, 0.88, 0.94], // Latin/Roman West (38)
+    1: [0.47, 0.54, 0.61], // Byzantine-Caucasus East (14)
+    2: [0.23, 0.25, 0.29], // Med/Anatolian/Levantine Rim (5)
+    3: [0.08, 0.08, 0.10], // ASH Outlier (1)
+  };
+  const TEXT58 = { 0: [0.1, 0.1, 0.1], 1: [0.98, 0.98, 0.98], 2: [0.98, 0.98, 0.98], 3: [0.98, 0.98, 0.98] };
+
+  // Panel A: Expanded Europe + Circum-Mediterranean Rim Map
+  const ax = 18, ay = 38, aw = 312, ah = 276;
+  pdf.fillRGB(0.97, 0.98, 0.99); pdf.strokeRGB(0.65, 0.65, 0.65); pdf.lineWidth(0.6);
+  pdf.rect(ax, ay, aw, ah, "B");
+  const gEU = GEO.EU;
+  // Slightly smaller scale shifted upper-left so bottom-right & bottom-left hold clean outer-rim nodes
+  const sc = Math.min((aw - 46) / gEU.W, (ah - 48) / gEU.H);
+  const ox = ax + 8;
+  const oy = ay + 14;
+  pdf.save();
+  pdf.ops.push(`${pdf.px(ax + 1)} ${pdf.py(ay + ah - 1)} ${pdf.px(aw - 2)} ${pdf.px(ah - 2)} re W n`);
+  for (const [code, dPath] of Object.entries(gEU.units)) {
+    const cls = k4Map[code];
+    if (cls === undefined) continue;
+    pdf.fillRGB(...FILL58[cls]);
+    pdf.strokeRGB(0.96, 0.96, 0.96); pdf.lineWidth(0.45);
+    pdf.svgPath(dPath, sc, ox, oy, "B");
+  }
+
+  // Subtle nearest-neighbour geodesic connectors for outer-rim units
+  const rimNodes = [
+    { code: "MAR", lbl: "MAR", sub: "z=3.88", x: ax + 48,  y: ay + ah - 22, cls: 2, isOut: true },
+    { code: "TUR", lbl: "TUR", sub: "z=2.32", x: ax + 216, y: ay + ah - 40, cls: 2 },
+    { code: "GEO", lbl: "GEO", sub: "z=2.26", x: ax + 278, y: ay + ah - 86, cls: 1 },
+    { code: "ARM", lbl: "ARM", sub: "z=2.40", x: ax + 282, y: ay + ah - 58, cls: 1 },
+    { code: "LBN", lbl: "LBN", sub: "z=3.03", x: ax + 242, y: ay + ah - 18, cls: 2 },
+    { code: "ISR", lbl: "ISR", sub: "z=2.73", x: ax + 284, y: ay + ah - 18, cls: 2 },
+  ];
+  const rnBy = Object.fromEntries(rimNodes.map(n => [n.code, n]));
+  pdf.save(); pdf.strokeRGB(0.35, 0.35, 0.35); pdf.lineWidth(0.7); pdf.dash([2, 1.5]);
+  // Key nearest-neighbour links
+  pdf.line(rnBy.GEO.x, rnBy.GEO.y, rnBy.ARM.x, rnBy.ARM.y);
+  pdf.line(rnBy.LBN.x, rnBy.LBN.y, rnBy.ISR.x, rnBy.ISR.y);
+  pdf.line(rnBy.TUR.x, rnBy.TUR.y, rnBy.LBN.x, rnBy.LBN.y);
+  pdf.line(rnBy.GEO.x - 16, rnBy.GEO.y - 4, ax + 206, ay + ah - 96); // toward Moldova/Ukraine
+  pdf.line(rnBy.TUR.x - 15, rnBy.TUR.y - 4, ax + 166, ay + ah - 56); // toward ALB/GRE
+  pdf.restore();
+
+  // Draw crisp rounded/rectangular geographic callout badges for outer rim
+  for (const n of rimNodes) {
+    const bw = 34, bh = 18;
+    pdf.fillRGB(...FILL58[n.cls]);
+    pdf.strokeRGB(n.isOut ? 0.05 : 0.95, n.isOut ? 0.05 : 0.95, n.isOut ? 0.05 : 0.95);
+    pdf.lineWidth(n.isOut ? 1.1 : 0.65);
+    pdf.rect(n.x - bw / 2, n.y - bh / 2, bw, bh, "B");
+    pdf.fillRGB(...TEXT58[n.cls]);
+    pdf.text(n.lbl, n.x, n.y - 1.2, 6.2, { align: "center", bold: true });
+    pdf.text(n.sub, n.x, n.y + 6.2, 5.1, { align: "center" });
+  }
+  // Compact top-left badges for Overseas West (5) & Ashkenazi Diaspora (1)
+  pdf.fillRGB(...FILL58[0]); pdf.strokeRGB(0.4, 0.45, 0.5); pdf.lineWidth(0.5);
+  pdf.rect(ax + 6, ay + 20, 92, 18, "B");
+  pdf.fillRGB(0.1, 0.1, 0.1);
+  pdf.text("Overseas West (n=5)", ax + 52, ay + 27.5, 5.8, { align: "center", bold: true });
+  pdf.text("USA, CAN, QUE, AUS, NZL", ax + 52, ay + 34.8, 5.0, { align: "center" });
+
+  pdf.fillRGB(...FILL58[3]); pdf.strokeRGB(0.1, 0.1, 0.1); pdf.lineWidth(0.6);
+  pdf.rect(ax + 6, ay + 42, 74, 18, "B");
+  pdf.fillRGB(0.98, 0.98, 0.98);
+  pdf.text("ASH Diaspora", ax + 43, ay + 49.5, 5.8, { align: "center", bold: true });
+  pdf.text("Outlier (z=6.87)", ax + 43, ay + 56.8, 5.0, { align: "center" });
+
+  pdf.restore();
+  pdf.fillRGB(0.15, 0.15, 0.15);
+  pdf.text("A. Expanded 58-Unit Circum-Mediterranean & Caucasus Frame (k=4)", ax + 5, ay + 11, 7.1, { bold: true });
+
+  // Panel B: Outlier z-Score Shift Dumbbell Plot (z_53 -> z_58)
+  const bx = 340, by = 38, bw = 146, bh = 276;
+  pdf.fillRGB(1, 1, 1); pdf.strokeRGB(0.65, 0.65, 0.65); pdf.lineWidth(0.6);
+  pdf.rect(bx, by, bw, bh, "B");
+  pdf.fillRGB(0.15, 0.15, 0.15);
+  pdf.text("B. Outlier Score Shift (z53 -> z58)", bx + 6, by + 11, 7.1, { bold: true });
+
+  const bml = bx + 30, bmr = bx + bw - 12, bmt = by + 28, bmb = by + bh - 34;
+  const bpw = bmr - bml, bph = bmb - bmt;
+  const maxZ = 8.6;
+  const xz = z => bml + (z / maxZ) * bpw;
+
+  // Grid + z=3.5 threshold
+  pdf.strokeRGB(0.92, 0.92, 0.92); pdf.lineWidth(0.45);
+  for (let zv = 0; zv <= 8; zv += 2) {
+    pdf.line(xz(zv), bmt, xz(zv), bmb);
+    pdf.fillRGB(0.3, 0.3, 0.3); pdf.text(String(zv), xz(zv), bmb + 10, 6.2, { align: "center" });
+  }
+  pdf.save(); pdf.strokeRGB(0.2, 0.2, 0.2); pdf.lineWidth(0.9); pdf.dash([3, 2]);
+  pdf.line(xz(3.5), bmt - 4, xz(3.5), bmb);
+  pdf.restore();
+  pdf.fillRGB(0.15, 0.15, 0.15);
+  pdf.text("z=3.5", xz(3.5), bmt - 6, 5.6, { align: "center", bold: true });
+
+  const rowsB = [...RES.outerTable].sort((a, b) => Math.max(b.z53 ?? 0, b.z58) - Math.max(a.z53 ?? 0, a.z58));
+  const rowStep = bph / rowsB.length;
+  rowsB.forEach((r, idx) => {
+    const yy = bmt + (idx + 0.5) * rowStep;
+    const isISR = r.code === "ISR";
+    pdf.fillRGB(isISR ? 0.05 : 0.2, isISR ? 0.05 : 0.2, isISR ? 0.05 : 0.2);
+    pdf.text(r.code, bml - 5, yy + 2.2, 6.4, { align: "right", bold: isISR || r.code === "ASH" || r.code === "MAR" });
+    if (r.z53 !== null) {
+      pdf.strokeRGB(isISR ? 0.1 : 0.45, isISR ? 0.1 : 0.45, isISR ? 0.1 : 0.45);
+      pdf.lineWidth(isISR ? 1.5 : 0.9);
+      pdf.line(xz(r.z53), yy, xz(r.z58), yy);
+      // Open circle for z53
+      pdf.fillRGB(1, 1, 1); pdf.strokeRGB(0.3, 0.3, 0.3); pdf.lineWidth(0.75);
+      pdf.circle(xz(r.z53), yy, 2.6, "B");
+    }
+    // Filled circle for z58
+    const out58 = r.z58 > 3.5;
+    pdf.fillRGB(out58 ? 0.08 : 0.38, out58 ? 0.08 : 0.44, out58 ? 0.10 : 0.50);
+    pdf.strokeRGB(0.08, 0.08, 0.08); pdf.lineWidth(0.6);
+    pdf.circle(xz(r.z58), yy, isISR ? 3.2 : 2.7, "B");
+    // Compact numeric label placed cleanly clear of open dots and the z=3.5 dashed line
+    pdf.fillRGB(0.22, 0.22, 0.22);
+    if (r.code === "ASH") {
+      pdf.text(r.z58.toFixed(2), xz(r.z58) - 5, yy + 2.0, 5.4, { align: "right", bold: true });
+    } else if (r.z53 === null && r.z58 < 3.5) {
+      pdf.text(r.z58.toFixed(2), xz(r.z58) - 5, yy + 2.0, 5.4, { align: "right" });
+    } else {
+      const xLbl = Math.max(xz(r.z58), r.z53 !== null ? xz(r.z53) : 0) + 5;
+      pdf.text(r.z58.toFixed(2), xLbl, yy + 2.0, 5.4, { bold: isISR });
+    }
+  });
+  pdf.fillRGB(0.15, 0.15, 0.15);
+  pdf.text("Robust MAD z-Score", bml + bpw / 2, bmb + 22, 6.5, { align: "center", bold: true });
+
+  // Mini legend inside bottom of Panel B
+  pdf.fillRGB(1, 1, 1); pdf.strokeRGB(0.3, 0.3, 0.3); pdf.lineWidth(0.7);
+  pdf.circle(bml + 4, bmb + 30, 2.2, "B");
+  pdf.fillRGB(0.2, 0.2, 0.2); pdf.text("z53 (53 units)", bml + 9, bmb + 32, 5.5);
+  pdf.fillRGB(0.38, 0.44, 0.50); pdf.strokeRGB(0.1, 0.1, 0.1);
+  pdf.circle(bml + 60, bmb + 30, 2.2, "B");
+  pdf.fillRGB(0.2, 0.2, 0.2); pdf.text("z58 (58 units)", bml + 65, bmb + 32, 5.5);
+
+  // Bottom full-width legend bar for Panel A
+  const ly = ay + ah + 14;
+  const legItems = [
+    [0, "Latin/Roman West (n=38)", 18],
+    [1, "Byzantine-Caucasus East (n=14: +GEO, ARM)", 128],
+    [2, "Med.-Levantine Rim (n=5: TUR, LBN, ISR, ALB, MAR*)", 294],
+    [3, "ASH (n=1)", 458],
+  ];
+  for (const [cls, txt, xx] of legItems) {
+    pdf.fillRGB(...FILL58[cls]); pdf.strokeRGB(0.2, 0.2, 0.2); pdf.lineWidth(0.5);
+    pdf.rect(xx, ly - 5.5, 8, 6.5, "B");
+    pdf.fillRGB(0.12, 0.12, 0.12);
+    pdf.text(txt, xx + 11, ly, 6.0);
+  }
+  pdf.fillRGB(0.4, 0.4, 0.4);
+  pdf.text("*Note: At k=3, Christendom (52) separates from Rim (4) + Outliers (ASH z=6.87, MAR z=3.88); at k=4, West (38) and East+Caucasus (14) separate cleanly.", 18, ly + 11, 5.9);
+
+  pdf.savePDF("paper/manuscript/figures/fig7_outer_rim_58.pdf");
+}
