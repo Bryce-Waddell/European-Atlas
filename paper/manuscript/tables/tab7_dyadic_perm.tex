@@ -1,0 +1,43 @@
+\begin{table}[!htbp]
+\centering
+\begin{threeparttable}
+\caption{Econometric Validation: Dyadic Regressions with Two-Way Unit-Clustered Standard Errors and PERMANOVA}
+\label{tab:dyadic_perm}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}p{2.95cm}cccccccc@{}}
+\toprule
+\multicolumn{9}{@{}l}{\textit{Panel A: Dyadic OLS Regressions (Cameron--Gelbach--Miller / Aronow--Samii--Assenova Two-Way Clustered SEs)}} \\
+\midrule
+ & \multicolumn{4}{c}{All 53 Core Units ($N=53$, 1,378 pairs)} & \multicolumn{4}{c}{46 Homeland Europe ($N=46$, 1,035 pairs)} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9}
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) \\
+Dependent Variable: & Nurture & Nurture & Nurture & Non-Ch. & Nurture & Nurture & Nurture & Non-Ch. \\
+\midrule
+Genetics ($\sqrt{F_{\mathrm{ST}}}$) & 0.337$^{**}$ & 0.354$^{*}$ & 0.378$^{*}$ & 0.186$^{**}$ & 0.241$^{**}$ & 0.060 & 0.072 & 0.089 \\
+ & (0.109) & (0.169) & (0.180) & (0.069) & (0.088) & (0.073) & (0.079) & (0.052) \\
+Log Distance $\ln(1+\text{km})$ & --- & -0.005 & -0.004 & 0.002 & --- & 0.077$^{***}$ & 0.077$^{***}$ & 0.048$^{***}$ \\
+ &  & (0.020) & (0.020) & (0.010) &  & (0.015) & (0.014) & (0.012) \\
+Geographic Descent ($d_{\text{gd}}$) & --- & --- & -0.029 & --- & --- & --- & -0.012 & --- \\
+ &  &  & (0.038) &  &  &  & (0.027) &  \\
+Church-4 Distance ($d_{\text{ch4}}$) & --- & --- & --- & 0.213$^{***}$ & --- & --- & --- & 0.159$^{***}$ \\
+ &  &  &  & (0.049) &  &  &  & (0.036) \\
+\midrule
+$R^2$ & 0.240 & 0.241 & 0.247 & 0.483 & 0.158 & 0.305 & 0.306 & 0.472 \\
+Unit Clusters / Pairs & \multicolumn{4}{c}{$53$ units / $1,378$ dyads ($df=52$)} & \multicolumn{4}{c}{$46$ units / $1,035$ dyads ($df=45$)} \\
+\midrule
+\multicolumn{9}{@{}l}{\textit{Panel B: Anderson (2001) Permutational Multivariate Analysis of Variance (PERMANOVA on $M_0$, 1,000 Permutations)}} \\
+\midrule
+Partition Tested & \multicolumn{2}{c}{Scope} & \multicolumn{2}{c}{Variance Share ($R^2$)} & \multicolumn{2}{c}{Pseudo-$F$ ($df_1, df_2$)} & \multicolumn{2}{c}{Perm.\ $p$} \\
+\midrule
+3-Group Macro-Cut (West / East / Hebraic) & \multicolumn{2}{c}{All 53 Core} & \multicolumn{2}{c}{38.1\%} & \multicolumn{2}{c}{15.38 (2, 50)} & \multicolumn{2}{c}{$\le 0.001$} \\
+2-Group West vs.\ East Split & \multicolumn{2}{c}{51 Non-Outliers} & \multicolumn{2}{c}{30.1\%} & \multicolumn{2}{c}{21.05 (1, 49)} & \multicolumn{2}{c}{$\le 0.001$} \\
+9-Subgroup Cut ($k=9$) & \multicolumn{2}{c}{All 53 Core} & \multicolumn{2}{c}{69.0\%} & \multicolumn{2}{c}{12.26 (8, 44)} & \multicolumn{2}{c}{$\le 0.001$} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} Panel A addresses Mantel spatial-autocorrelation critiques (Guillot \& Rousset 2013) via dyadic OLS with exact two-way unit-clustered standard errors in parentheses (all dyads sharing a region correlate; finite-sample scaled $t$-inference with $N-1$ degrees of freedom; $^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$). Columns (1)--(3) and (5)--(7) predict composite Nurture distance (12 facets, RED weights); Columns (4) and (8) predict strictly non-ecclesiastical Nurture distance (8 facets excluding \texttt{con, scr, art, cal}) to avoid mechanical overlap with Church-4 distance. Within homeland Europe, controlling for $\ln(1+\text{km})$ collapses the genetic coefficient from $0.241^{**}$ to an insignificant $0.060$ ($p=0.411$), whereas Church-4 strongly predicts the remaining eight non-ecclesiastical cultural facets ($0.159^{***}$, $R^2=0.472$). Panel B decomposes total squared composite distance $M_0^2$ via 1,000-permutation PERMANOVA.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

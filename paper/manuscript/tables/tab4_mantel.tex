@@ -1,0 +1,36 @@
+\begin{table}[!htbp]
+\centering
+\begin{threeparttable}
+\caption{Mantel and Partial Mantel Matrix Correlations Controlling for Log Great-Circle Distance (1,000 Permutations)}
+\label{tab:mantel}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}p{3.6cm}cccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{Panel A1: All 53 Core (1,378 pairs)} & \multicolumn{4}{c}{Panel A2: 46 Europe (1,035 pairs)} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9}
+Distance Matrix Pair & $r$ & $p$ & $r\mid\ln\text{km}$ & $p$ & $r$ & $p$ & $r\mid\ln\text{km}$ & $p$ \\
+\midrule
+Nature (2) vs.\ Nurture (12, RED) & 0.376 & $\le 0.001$ & 0.299 & 0.006 & 0.327 & $\le 0.001$ & 0.046 & 0.274 \\
+Nature (2) vs.\ Nurture (12, Equal) & 0.355 & 0.003 & 0.306 & 0.006 & 0.314 & $\le 0.001$ & 0.057 & 0.253 \\
+Genetics ($\sqrt{F_{\mathrm{ST}}}$) vs.\ Nurture (12, RED) & 0.490 & $\le 0.001$ & 0.438 & $\le 0.001$ & 0.397 & $\le 0.001$ & 0.094 & 0.136 \\
+Genetics ($\sqrt{F_{\mathrm{ST}}}$) vs.\ Geographic desc. & 0.451 & $\le 0.001$ & 0.350 & 0.003 & 0.489 & $\le 0.001$ & 0.385 & 0.002 \\
+Genetics ($\sqrt{F_{\mathrm{ST}}}$) vs.\ $\ln(1+\text{km})$ & 0.568 & $\le 0.001$ & --- & --- & 0.613 & $\le 0.001$ & --- & --- \\
+Nurture (12, RED) vs.\ $\ln(1+\text{km})$ & 0.248 & 0.023 & --- & --- & 0.547 & $\le 0.001$ & --- & --- \\
+\midrule
+ & \multicolumn{4}{c}{Panel B1: Direct-AADR ($N=25$/$26$)} & \multicolumn{4}{c}{Panel B2: EuroIBD ($N=30$ Europe)} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9}
+Genetic Subsample / Recent IBD Check & $r$ & $p$ & $r\mid\ln\text{km}$ & $p$ & $r$ & $p$ & $r\mid\ln\text{km}$ & $p$ \\
+\midrule
+Genetics vs.\ Nurture (Euro.\ Direct / EuroIBD) & 0.249 & 0.002 & 0.006 & 0.455 & 0.476 & $\le 0.001$ & 0.154 & 0.043 \\
+Genetics vs.\ Nurture (All Direct / $F_{\mathrm{ST}}$-30) & 0.411 & 0.003 & 0.355 & 0.021 & 0.561 & $\le 0.001$ & 0.255 & 0.004 \\
+Genetics vs.\ $\ln(1+\text{km})$ (Direct-25 / EuroIBD) & 0.547 & $\le 0.001$ & --- & --- & 0.636 & $\le 0.001$ & --- & --- \\
+Nature--Nurture (Direct-25) / IBD vs.\ $\sqrt{F_{\mathrm{ST}}}$ & 0.229 & 0.004 & 0.019 & 0.414 & 0.365 & $\le 0.001$ & -0.134 & 0.902 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} One-tailed permutation $p$-values from 1,000 simultaneous row/column permutations (Smouse, Long \& Sokal 1986). Panel A contrasts all 53 units against 46 homeland European units (excluding \texttt{USA, CAN, QUE, AUS, NZL, ISR, ASH}). Panel B1 restricts strictly to the 26 directly sampled AADR populations (zero mixture approximations; 25 homeland European units excluding \texttt{ASH}), confirming complete collapse of genetic--cultural partial correlation within Europe ($r\mid\ln\text{km} = 0.006$, $p = 0.455$). Panel B2 compares recent 1,000--3,000 yr IBD sharing (Ralph \& Coop 2013 EuroIBD, normalized $-\ln(\text{cM})$) against AADR $\sqrt{F_{\mathrm{ST}}}$ across 30 overlapping European core units (435 pairs); substituting EuroIBD for $\sqrt{F_{\mathrm{ST}}}$ in M3a leaves clusters unchanged ($\text{ARI} = 1.000$).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

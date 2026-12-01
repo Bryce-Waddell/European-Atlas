@@ -1,0 +1,433 @@
+\documentclass[12pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\newcommand{\todo}[1]{\textcolor{red!70!black}{\textbf{[TODO: #1]}}}
+
+\title{\vspace{-2.6em}\textbf{Genetic, Geographic, and Cultural Differentiation Across European and European-Derived Populations: A Meta-Analysis}\thanks{The author is an independent researcher (\href{mailto:brycewaddell@gmail.com}{brycewaddell@gmail.com}; ORCID: \href{https://orcid.org/0009-0009-4355-7056}{0009-0009-4355-7056}). This research received no external funding and the author declares no competing financial or non-financial interests. All code and open-access replication data are archived at the companion repository (\todo{verify: Zenodo archival DOI upon deposit}) and accompany the open interactive project \url{https://europeanatlas.net}. Portions of the software engineering, data auditing, and \LaTeX{} typesetting were prepared with AI assistance; all analytical design choices, empirical verifications, and substantive interpretations remain solely the responsibility of the author.}}
+
+\author{Bryce Waddell\\ \small Independent Researcher\\ \small \href{mailto:brycewaddell@gmail.com}{brycewaddell@gmail.com} \quad|\quad ORCID: \href{https://orcid.org/0009-0009-4355-7056}{0009-0009-4355-7056}}
+
+\date{\vspace{-0.8em}\today}
+
+\begin{document}
+\pagenumbering{roman}
+\maketitle
+\thispagestyle{empty}
+\vspace{-1.0em}
+
+\begin{singlespace}
+\begin{abstract}
+\noindent Do European and European-derived populations form statistically distinguishable groupings across inherited and learned traits, and which dimensions drive them? We analyze 53 units ($1,378$ pairs) spanning Europe, the overseas Anglosphere, Israel, and the Ashkenazi diaspora, plus five circum-Mediterranean outer-rim neighbours. Each unit is scored on 14 facets combining autosomal $F_{\mathrm{ST}}$ (AADR v66.p1), biogeography, 11 institutional and cultural facets, and pre-industrial ancestral marriage and residence norms from the D-PLACE Ethnographic Atlas. Redundancy-discounted Gower distances and 300-draw bootstrap consensus clustering recover a significant ($p=0.001$ vs.\ 1,000-draw permutation null) Latin/Roman West ($n=38$) versus Byzantine East ($n=13$) split, with Israel and the Ashkenazi diaspora as outliers (average silhouette $=0.300$, cophenetic $r=0.848$, zero unresolved units). Removing four church-linked facets collapses the split ($\text{ARI}=0.457$). Within homeland Europe, controlling for log geographic distance eliminates genetic--cultural correlation (partial Mantel $r=0.094$, $p=0.136$; dyadic $p=0.411$). The modest silhouette reflects substantial clinal overlap alongside durable institutional boundaries.
+
+\vspace{0.6em}
+\noindent\textbf{JEL Codes:} Z10, Z12, N30, C38.\\
+\noindent\textbf{Keywords:} cultural distance; genetic distance; European institutions; hierarchical clustering; Ethnographic Atlas; spatial autocorrelation.
+\end{abstract}
+\end{singlespace}
+
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% =========================================================================
+\section{Introduction}
+% =========================================================================
+
+Long-standing research in comparative economics, historical demography, and evolutionary anthropology documents deep spatial persistence in European institutions, kinship regimes, legal traditions, religious adherence, and social values \citep{hajnal1965european,laporta2008economic,alesina2015culture,schulz2019church}. In parallel, high-density autosomal genomics has established that neutral genetic variation across Europe mirrors physical geography at remarkably fine scales \citep{cavallisforza1994history,novembre2008genes,ralph2013geography,lazaridis2014ancient,haak2015massive}. Yet these two streams of evidence are rarely evaluated jointly within a single quantitative distance framework that weights correlated cultural indicators against one another, guards against spatial autocorrelation, and tests whether macro-regional groupings outperform random chance.
+
+This paper asks two empirical questions. First, when European and European-derived populations are measured simultaneously across inherited biological and ecological attributes (``Nature'') and learned linguistic, religious, legal, ethnographic, and attitudinal traits (``Nurture''), do they form statistically distinguishable clusters? Second, which specific dimensions actually generate those macro-groupings, and how much of the raw association between genetic and cultural distances survives once physical geography is held constant?
+
+Two interpretive boundaries are stated plainly at the outset. First, clusters identified by agglomerative algorithms are statistical summaries of covariation across the specific traits measured; they do not represent natural, immutable, or essential kinds. Second, genome-wide autosomal $F_{\mathrm{ST}}$ measures neutral allele-frequency differentiation resulting from drift, migration, and demographic bottlenecks; it does not determine culture, institutional capacity, or individual behavior, and group-level averages cannot be projected onto individuals.
+
+To answer our questions, we construct a standalone, reproducible meta-analytic dataset covering 53 core analytical units ($1,378$ unique pairs): 46 national and historically differentiated sub-national European units, five European-derived Anglosphere and Francophone settler societies (\texttt{USA}, \texttt{CAN}, \texttt{QUE}, \texttt{AUS}, \texttt{NZL}), Israel (\texttt{ISR}), and the Ashkenazi diaspora (\texttt{ASH}). To evaluate boundary sensitivity without distorting the European frame, we also assemble a 58-unit extension adding five circum-Mediterranean and Caucasus outer-rim neighbours: Turkey (\texttt{TUR}), Georgia (\texttt{GEO}), Armenia (\texttt{ARM}), Lebanon (\texttt{LBN}), and Morocco (\texttt{MAR}). Rather than compressing heterogeneous, highly admixed Latin American societies into broad macro-aggregates, we restrict the core scope to Europe, the Anglosphere, and Hebraic populations.
+
+Each unit is scored on 14 facets: two Nature facets (genome-wide autosomal Hudson $F_{\mathrm{ST}}$ across 276,725 SNPs from AADR v66.p1 and biogeographic/ecological descent) and 12 Nurture facets spanning language, script, religious confession, legal family, monumental architecture, statutory and household festive calendars, family and kinship intensity, historical and modern learning, civic trust and governance quality, individualism, dietary foodways, and pre-industrial ancestral marriage and residence norms integrated from the D-PLACE Ethnographic Atlas \citep{murdock1967ethnographic,kirby2016dplace,giuliano2018ancestral}. Every facet is mapped onto a bounded $[0,1]$ pairwise distance metric appropriate to its measurement scale. Because correlated institutional dimensions (such as confession, alphabet, festive calendar, and ecclesiastical architecture) can otherwise dominate a composite index merely by repeating the same historical cleavage, we apply an explicit redundancy-discounting weight rule, normalize by facet dispersion, aggregate pairwise under \citet{gower1971general} missing-data rescaling, and build a 300-draw facet-resampling average-consensus UPGMA tree \citep{felsenstein1985confidence,lapointe1997average}.
+
+Four empirical results stand out. First, our primary 14-facet specification (\textbf{M3a}) recovers a cleanly resolved three-group macro-structure: a \textbf{Latin/Roman West} ($n=38$, spanning Western, Northern, Central, and Southern Europe plus the five Anglosphere/Francophone settler societies), a \textbf{Byzantine East} ($n=13$, spanning Eastern Slavic, Romanian/Moldovan, Balkan Orthodox/Ottoman-legacy, and Greek units), and a \textbf{Hebraic outlier pair} (\texttt{ISR}, $z=4.35$; \texttt{ASH}, $z=7.95$). Every non-outlier unit achieves majority bootstrap support (zero unresolved units; minimum support 53\% in M3a and 73\% in the 13-facet baseline M1). Although the average silhouette width ($0.300$; $0.312$ in M1) sits in the ``weak structure'' range of \citet{kaufman1990finding}---confirming substantial continuous clinal overlap across Europe---it beats a 1,000-draw independent-facet permutation null by more than ten standard deviations (null mean $0.104$, 95th percentile $0.145$, $p=0.001$; cophenetic $r=0.848$ vs.\ null mean $0.641$, $p=0.001$).
+
+Second, variance-share decomposition and counterfactual ablations demonstrate that the West--East boundary is fundamentally institutional and ecclesiastical rather than biological. Even after redundancy discounting, the four church-linked facets (script 9.7\%, festive calendar 9.4\%, confession 9.0\%, architecture 7.9\%) jointly account for 35.9\% of composite distance variance. Legal family accounts for the single largest variance share (14.4\%) because of internal Western divergence across common, Romanistic, Germanic, and Nordic law, despite near-zero West--East separation ($\Delta=-0.019$). When all four church-linked facets are removed simultaneously, the headline partition collapses ($\text{ARI}=0.457$) and nine Central European and Baltic Catholic and Protestant post-communist units (\texttt{EST}, \texttt{LAT}, \texttt{LIT}, \texttt{POL}, \texttt{BOH}, \texttt{SLK}, \texttt{HUN}, \texttt{SLO}, \texttt{CRO}) shift into the Eastern cluster, exposing an underlying post-Soviet and \citet{hajnal1965european} socioeconomic gradient.
+
+Third, partial Mantel tests controlling for log great-circle distance $\ln(1+\text{km})$ reveal a sharp contrast between homeland Europe and transoceanic populations. Across the 46 homeland European units, raw genetic--cultural correlation ($r=0.397$, $p=0.001$) is almost entirely spatial autocorrelation: once $\ln(1+\text{km})$ is controlled, partial Mantel $r$ falls to $0.094$ ($p=0.136$; Nature--Nurture $r=0.046$, $p=0.274$), while autosomal genetic distance tracks log geographic distance closely ($r=0.613$, $p=0.001$). Across all 53 units, by contrast, partial genetic--cultural correlation remains strong ($r=0.438$, $p=0.001$) because overseas settler and diaspora populations transported ancestral and institutional packages together across oceans.
+
+Fourth, auditing the D-PLACE Ethnographic Atlas and \citet{giuliano2018ancestral} across Europe exposes severe language-proxy collapses (baseline Ethnologue matching assigns Dutch \texttt{Cg1} to nine Northwestern European states) and focal-year anachronisms (Iron Age Hebrews at 800 BCE for \texttt{ISR}, Viking-Age Icelanders at 1100 CE for \texttt{ISL}, and 1820 Maori for \texttt{NZL}). Screening four strictly non-overlapping EA domains against reliability ($\rho \ge 0.70$) admits \textit{Ancestral Marriage \& Residence} (\texttt{EA006}, \texttt{EA011}, \texttt{EA012}; $\rho=0.73$, $\text{ARI}=1.000$ vs.\ M1) while rejecting gendered division of labour ($\rho=0.49$) and flagging focal-year sensitivity in pre-industrial subsistence.
+
+This paper makes three contributions relative to the closest literature. First, whereas \citet{spolaore2009diffusion,spolaore2018ancestry}, \citet{desmet2017culture}, and \citet{muthukrishna2020beyond} evaluate genetic, linguistic, or attitudinal distances separately or in bivariate regressions, we integrate autosomal $F_{\mathrm{ST}}$, ecological geography, modern institutional surveys, and pre-industrial D-PLACE ethnography within a single redundancy-controlled distance geometry. Second, we provide formal variance-share decompositions, church-package counterfactuals, outer-rim boundary tests, and spatial-autocorrelation-adjusted partial Mantel tests isolating what drives Europe's primary cultural cleavage. Third, we release a fully transparent, zero-dependency replication package regenerating every number, table, and vector figure without relying on external proprietary software.
+
+The remainder of the paper is organized as follows. Section~\ref{sec:lit} reviews related literature. Section~\ref{sec:data} defines the analytical units, documents all 14 facets, and presents the D-PLACE Ethnographic Atlas data-quality audit. Section~\ref{sec:method} specifies the distance metrics, weighting scheme, outlier rule, bootstrap consensus procedure, and statistical tests. Section~\ref{sec:results} presents the main empirical taxonomy, variance decomposition, and partial Mantel results. Section~\ref{sec:robust} reports the permutation null test, ablations, linkage and weighting checks, D-PLACE model comparisons, and the 58-unit outer-rim boundary test. Section~\ref{sec:limits} states methodological and data limitations plainly, and Section~\ref{sec:conclusion} concludes.
+
+% =========================================================================
+\section{Related Literature}
+\label{sec:lit}
+% =========================================================================
+
+Our analysis sits at the intersection of six empirical literatures spanning comparative economics, cultural evolution, population genetics, and cross-cultural anthropology.
+
+\paragraph{Genetic Distance and Comparative Development.}
+\citet{spolaore2009diffusion} and \citet{spolaore2018ancestry} introduced population-level genetic $F_{\mathrm{ST}}$ distances from \citet{cavallisforza1994history} into growth empirics as a proxy for long-run vertical transmission barriers impeding technology and institutional diffusion across populations. Their framework treats genetic distance not as a direct biological cause of productivity, but as a summary clock of shared ancestral descent along which vertically transmitted cultural traits diverge. Our joint Nature--Nurture distance matrix directly tests this vertical-transmission hypothesis inside Europe and across European-derived settler societies, separating deep spatial isolation-by-distance from portable institutional inheritance.
+
+\paragraph{Cultural, Linguistic, and Psychological Distance.}
+A complementary literature measures inter-group differentiation directly from languages and values surveys. \citet{desmet2012political} construct cladistic linguistic distance trees to show that deep linguistic cleavages predict civil conflict and redistribution patterns, while \citet{desmet2017culture} use World Values Survey (WVS) responses to demonstrate that within-group cultural heterogeneity dwarfs between-group differences across most countries. In evolutionary anthropology, \citet{bell2009culture} compute cultural $F_{\mathrm{ST}}$ alongside genetic $F_{\mathrm{ST}}$ across neighbouring populations, showing that cultural differentiation substantially exceeds genetic differentiation. Building on this tradition, \citet{muthukrishna2020beyond} introduce a global cultural distance scale derived from WVS items relative to the United States and China. Values-survey frameworks from \citet{hofstede2001cultures} and \citet{inglehart2005modernization} similarly map national attitudes along individualism, autonomy, secular-rational, and self-expression axes. Rather than relying solely on contemporary survey items---which risk conflating deep cultural heritage with short-run income levels---our meta-analysis pairs survey indicators with historical charters, scripts, legal codes, calendars, and pre-industrial ethnographic codings.
+
+\paragraph{Church, Kinship, Legal Origins, and Institutions.}
+Two institutional literatures directly motivate the specific facets that dominate our empirical clustering. First, \citet{schulz2019church} show that medieval Western Church marriage and family prohibitions (banning cousin marriage, polygyny, and corporate descent groups) dissolved intensive kinship networks across Western Europe, shifting populations toward nuclear families, generalized trust, and individualism \citep[extending][]{hajnal1965european}. Second, \citet{laporta2008economic} document durable regulatory and judicial divergence across common law and civil law subfamilies (French/Romanistic, German, Scandinavian, and post-socialist), while \citet{alesina2015culture} and \citet{gorodnichenko2017culture} synthesize the bidirectional co-evolution of civic trust, individualism, and formal institutions. Our variance decomposition and four-facet church ablation provide direct multilateral evidence on how ecclesiastical institutions interact with legal origins and kinship intensity to organize European space.
+
+\paragraph{European and Jewish Population Genetics.}
+Modern autosomal analyses establish that present-day Europeans derive primarily from three ancient ancestral streams---Western Hunter-Gatherers, Anatolian Neolithic farmers, and Pontic--Caspian Steppe pastoralists \citep{lazaridis2014ancient,haak2015massive}---arranged along a smooth spatial cline where principal components closely reproduce European geography \citep{novembre2008genes}. Using identity-by-descent (IBD) segments, \citet{ralph2013geography} document finer-scale recent shared ancestry over the past 1,000--3,000 years, including higher IBD sharing across Eastern Europe and reduced sharing across geographic barriers. Genome-wide studies of Jewish populations \citep{behar2010genome,carmi2014sequencing} show that Ashkenazi Jews share dual Levantine and Southern/Eastern European ancestry shaped by a sharp medieval founder bottleneck, explaining why Israel and the Ashkenazi diaspora exhibit distinctive genetic positions relative to non-Jewish European clines. Our genetic facet draws directly on the standardized Allen Ancient DNA Resource (AADR) compendium \citep{mallick2024allen} using unbiased Hudson $F_{\mathrm{ST}}$ \citep{bhatia2013estimating}.
+
+\paragraph{Ethnographic Atlas and D-PLACE.}
+Cross-cultural economics relies heavily on the \textit{Ethnographic Atlas} \citep{murdock1967ethnographic,murdock1999ethnographic}, extended for Easternmost Europe by \citet{bondarenko2005ethnographic}, curated in FAIR Cross-Linguistic Data Format by D-PLACE \citep{kirby2016dplace}, and mapped to modern sovereign populations via Ethnologue language weights by \citet{giuliano2018ancestral}. \citet{bahramirad2021tabulated} validate EA codings against contemporary demographic and survey data globally, while noting that European coverage in Murdock's original sample is sparse. Our Section~\ref{sec:dplace_audit} extends this validation specifically to Europe, quantifying both the value of non-overlapping EA marriage and residence indicators and the pitfalls of language-proxy collapse and focal-year anachronisms.
+
+% =========================================================================
+\section{Units, Scope, and Data}
+\label{sec:data}
+% =========================================================================
+
+\subsection{Unit Selection, Sub-National Regions, and Diaspora Coding}
+
+The core analytical frame consists of $N=53$ populations yielding $N(N-1)/2 = 1,378$ unique pairs (complete directory in Appendix Table~\ref{tab:units_all}). Three inclusion criteria govern unit selection: (i) all sovereign European states with sufficient empirical coverage across genetic, historical, and institutional sources; (ii) historically distinct sub-national regions within large or internally divided European states where linguistic, confessional, legal, or demographic boundaries cross modern state borders---specifically England and Wales (\texttt{ENG}), Scotland (\texttt{SCO}), and Ulster (\texttt{ULS}) within the United Kingdom; North Germany (\texttt{NGR}), Rhineland (\texttt{RHI}), Swabia (\texttt{SWA}), and Bavaria (\texttt{BAV}) within Germany; North Italy (\texttt{NIT}), Mezzogiorno (\texttt{MEZ}), and Sardinia (\texttt{SAR}) within Italy; and Galicia (\texttt{GAL}) versus Eastern/Central Ukraine (\texttt{UKR}); and (iii) European-derived overseas settler societies (\texttt{USA}, English Canada \texttt{CAN}, Qu\'{e}bec \texttt{QUE}, \texttt{AUS}, \texttt{NZL}) alongside Israel (\texttt{ISR}) and the non-territorial Ashkenazi diaspora (\texttt{ASH}). To preserve a coherent European--Anglosphere--Hebraic scope without compressing heterogeneous Latin American societies into broad macro-aggregates, Ibero-America is excluded from the core analysis. Five circum-Mediterranean and Caucasus neighbours (\texttt{TUR}, \texttt{GEO}, \texttt{ARM}, \texttt{LBN}, \texttt{MAR}) are held out as an external boundary test ($N=58$, $1,653$ pairs).
+
+Mixing sovereign states, sub-national regions, and one non-territorial diaspora population requires explicit coding discipline. Sub-national units receive dedicated regional data wherever available (e.g., regional confessional shares, German regional censuses, UK/Canadian censuses, NUTS-1/regional ESS trust and individualism overrides, and separate historical university/architecture/calendar codings); where only national statistics exist (such as FAO national food supply balances or Giuliano--Nunn national EA tables), sub-national units inherit their parent state's value, a limitation we note explicitly in Section~\ref{sec:limits}. For the Ashkenazi diaspora (\texttt{ASH}), geographic descent is coded to the historical European temperate broadleaf/Palearctic ecological zone of Ashkenazi demographic formation (\texttt{tbroad|PA}), while confession, script, festive calendar, halakhic legal tradition, and genetic descent (direct AADR Ashkenazi samples) are coded directly; \texttt{ASH} civic-trust proxies (US Jewish Pew Religious Landscape Survey trust and Israeli TI CPI) are explicitly excluded in a dedicated robustness check (Table~\ref{tab:robustness}).
+
+\subsection{The 14 Scored Facets}
+
+Table~\ref{tab:facets} summarizes all 14 scored facets, their sources, distance formulas, unit coverage, dual-source/internal reliabilities, and realized weights in the primary specification (\textbf{M3a}). Missing values are handled strictly via pairwise deletion (never imputed): if facet $f$ is missing for either unit in pair $(i,j)$, $f$ is omitted from that pair's denominator and the remaining weights are rescaled to sum to unity. Across the 53 core units, 10 of 14 facets achieve complete $53/53$ coverage, while \texttt{learn} ($52/53$), \texttt{food} ($52/53$), \texttt{ind} ($51/53$), and \texttt{ea\_mar} ($51/53$) have minor missingness (chiefly \texttt{ASH} and \texttt{ISR}).
+
+\input{tables/tab1_facets.tex}
+
+\paragraph{1. Genetic descent (\texttt{gen}, Nature).}
+Pairwise autosomal Hudson $F_{\mathrm{ST}}$ \citep{bhatia2013estimating} is computed across 276,725 autosomal SNPs from AADR v66.p1 \citep[][2,352 unrelated present-day diploid genomes across 48 reference pools]{mallick2024allen}. Among the 53 core units, 26 use direct AADR populations ($n=5$ to $185$ individuals), while 27 unsampled states, sub-national units, and settler societies use explicit linear mixtures of neighbouring or ancestral AADR pools (validated against \citet{ralph2013geography} EuroIBD recent-ancestry sharing across 31 overlapping countries). Split-half chromosome reliability (odd vs.\ even autosomes) is $r=0.997$ (median 22-chromosome jackknife $\text{SE}=0.22 \times 10^{-3}$). Distances are clustered on normalized Euclidean $\sqrt{\max(0, F_{\mathrm{ST}})}$.
+
+\paragraph{2. Geographic descent (\texttt{gd}, Nature).}
+Each unit's dominant biome and biogeographic realm follow \citet{udvardy1975classification} and \citet{olson2001terrestrial}, scored via a two-tier categorical metric ($0.75\,d_{\text{biome}} + 0.25\,\mathbf{1}[\text{realm}_i \neq \text{realm}_j]$, with $d_{\text{biome}} = 0.5$ within broad biome families). Dual-source cross-checking against standardized four-variable Copernicus ERA5 1991--2020 climate normals yields raw $r_{12}=0.548$ ($\rho_{\text{SB}}=0.708$). Section~\ref{sec:wwf_audit} audits the full 1,674-row WWF terrestrial ecoregion table against this population-dominant coding and continuous ERA5 normals.
+
+\paragraph{3. Language (\texttt{lang}, Nurture).}
+Population shares by first language (CIA World Factbook, Statistics Canada 2021, Israel CBS) are grouped into phylogenetic branches on an ultrametric tree (Indo-European sub-branches, Uralic, Afro-Asiatic/Semitic, etc.) and compared via tree Earth Mover's Distance (EMD). Dual-checking against ASJP v20 Swadesh-40 lexical distances (LDND) yields $r_{12}=0.717$ ($\rho_{\text{SB}}=0.835$).
+
+\paragraph{4. Script (\texttt{scr}, Nurture).}
+Public writing systems \citep{daniels1996worlds} are coded on a Phoenician-descent script tree (Latin, Cyrillic, and Greek sharing the Greek branch; Hebrew and Arabic sharing the Aramaic/Semitic branch; digraphia split 50/50 between Latin and Cyrillic). Cross-checking against Unicode CLDR population-weighted script shares yields $r_{12}=0.961$ ($\rho_{\text{SB}}=0.980$).
+
+\paragraph{5. Confession (\texttt{con}, Nurture).}
+Population shares across Catholic, Protestant, Orthodox, Other Christian, Jewish, and Muslim traditions (Pew Research Center 2010/2012 and regional UK, German, Canadian, and Ukrainian censuses; Greek Catholic shares split 50/50 between Catholic and Orthodox) are compared via tree EMD ($h=0.25$ within Western Christianity, $h=0.50$ between Western and Eastern Christianity, $h=1.0$ across major religions). Cross-checking against Correlates of War World Religion Project v1.1 yields $r_{12}=0.925$ ($\rho_{\text{SB}}=0.961$).
+
+\paragraph{6. Legal family (\texttt{leg}, Nurture).}
+National and regional legal systems are coded across four civil-law subfamilies (Romanistic, Germanic, Nordic, post-Soviet; sharing a Civil Law node at $h=0.50$), Common Law, Halakha, and mixed regimes (e.g., Scotland, Qu\'{e}bec, Israel) using tree EMD. Cross-checking against \citet{laporta2008economic} legal origins yields $r_{12}=0.794$ ($\rho_{\text{SB}}=0.885$).
+
+\paragraph{7. Architecture (\texttt{art}, Nurture).}
+Historical monumental architectural heritage is coded into five stylistic strata (\texttt{both} Gothic and Baroque, \texttt{gothic}, \texttt{baroque}, \texttt{revival}, \texttt{neither}) mapped through a symmetric dissimilarity matrix capturing medieval and early-modern Western ecclesiastical building waves. Dual-checking against Hellinger distances over Wikidata \texttt{P149} monumental style profiles yields $r_{12}=0.719$ ($\rho_{\text{SB}}=0.836$).
+
+\paragraph{8. Festive calendar (\texttt{cal}, Nurture).}
+Combines two equally weighted components: (i) Ruzicka distance across 25 statutory religious and seasonal public holidays (2026 national/regional statutes; fractional federal holiday shares lie in $(0,1)$, making the metric Ruzicka rather than strictly binary Jaccard), and (ii) mean overlap distance across household Christmas gift-bringers and Christmas observance dates (Eve, Day, Julian calendar, or none). Between-part correlation is $r=0.498$ ($\rho_{\text{SB}}=0.665$).
+
+\paragraph{9. Family and kinship (\texttt{fam}, Nurture).}
+Multi-indicator continuous facet averaging three min--max-scaled absolute differences: the \citet{schulz2019church} Kinship Intensity Index (\texttt{KII19}), an indicator for position east of the \citet{hajnal1965european} marriage-pattern line, and $\log_{10}$ historical/contemporary consanguineous marriage rates (including Ashkenazi historical consanguinity). Mean inter-indicator correlation is $\bar{r}=0.296$ ($\rho_{\text{SB}}=0.558$).
+
+\paragraph{10. Learning (\texttt{learn}, Nurture).}
+Averages four min--max-scaled indicators: centuries since founding of the region's oldest continuously operating university, $\log_{10}$ printed books per capita in 1750--1799 \citep{buringh2009charting}, average years of schooling in 1910 \citep{lee2016human}, and contemporary World Bank/UNESCO gross tertiary enrollment (\texttt{SE.TER.ENRR}). Because pre-industrial book production and 1910 literacy partially diverge from medieval university founding age, internal reliability is modest ($\bar{r}=0.195$, $\rho_{\text{SB}}=0.491$).
+
+\paragraph{11. Civic trust (\texttt{civ}, Nurture).}
+Averages generalized interpersonal trust (WVS/EVS with regional ESS overrides) and the 2024 Transparency International Corruption Perceptions Index (supplemented by sub-national Quality of Government EQI adjustments; $\bar{r}=0.537$, $\rho_{\text{SB}}=0.699$).
+
+\paragraph{12. Individualism (\texttt{ind}, Nurture).}
+Averages three cross-cultural individualism/autonomy measures: \citet{hofstede2001cultures} IDV, Minkov--Kaasa individualism (with ESS regional overrides), and Schwartz intellectual/affective autonomy ($\bar{r}=0.290$, $\rho_{\text{SB}}=0.550$).
+
+\paragraph{13. Foodways (\texttt{food}, Nurture).}
+Mean of four Hellinger distances across alcoholic beverage shares (WHO), cooking fat shares, starch staple shares (FAO 2013), and FAO 2022 protein source compositions (dairy, meat, fish, plant; $\bar{r}=0.145$, $\rho_{\text{SB}}=0.404$).
+
+\paragraph{14. Ancestral marriage and residence (\texttt{ea\_mar}, Nurture --- D-PLACE EA).}
+Averages total variation distances (TVD) across three pre-industrial ethnographic distributions from D-PLACE EA v3.3 / \citet{giuliano2018ancestral} v1.1 (Extended Eastern Europe and Siberia): prevailing marriage transactions (\texttt{EA006}: dowry, bridewealth, reciprocal gift exchange, or absence of consideration), transfer of residence at marriage (\texttt{EA011}), and marital residence with kin (\texttt{EA012}: neolocal, ambilocal, virilocal, or patrilocal). These three variables are strictly disjoint from the five EA variables embedded in \texttt{KII19} (\texttt{EA008}, \texttt{EA009}, \texttt{EA015}, \texttt{EA025}, \texttt{EA043}), achieve $51/53$ coverage, and clear our $\rho_{\text{SB}} \ge 0.70$ admission threshold ($\bar{r}=0.475$, $\rho_{\text{SB}}=0.731$).
+
+\subsection{D-PLACE Ethnographic Atlas Archive and Exhaustive Domain Audit}
+\label{sec:dplace_audit}
+
+The open-access \textbf{D-PLACE} repository (\url{https://d-place.org/}; \citealp{kirby2016dplace}) represents a landmark preservation effort in comparative social science, harmonizing Murdock's \textit{Ethnographic Atlas} \citep[EA;][]{murdock1967ethnographic,murdock1999ethnographic}, the \textit{Standard Cross-Cultural Sample} (SCCS, 186 societies), and Binford's foraging dataset (339 societies) in FAIR Cross-Linguistic Data Format (CLDF). Because SCCS includes only roughly ten European societies and Binford is restricted to hunter-gatherers, the Ethnographic Atlas (CLDF v3.3, DOI \texttt{10.5281/zenodo.17984267}; 1,291 societies, 94 variables)---mapped to modern populations via \citet{giuliano2018ancestral} v1.1 incorporating \citet{bondarenko2005ethnographic}---is the unique D-PLACE archive supporting pan-European comparative analysis. We archive the full D-PLACE EA v3.3 CLDF tables alongside our replication code and audit all three official GN2018 Stata releases (\texttt{Baseline}, \texttt{Extended Eastern Europe and Siberia}, and \texttt{WES} extension), uncovering three empirical findings with broad relevance for cultural economics:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textit{Language-proxy collapse across Northwestern and Central Europe.} Because Murdock's original EA lacks distinct English, German, Swedish, Norwegian, and Danish societies, Ethnologue language-tree matching in both the Baseline and EE+Siberia releases assigns a single society---\texttt{Cg1} (Dutch, focal year 1950, $53.0^\circ\text{N}, 7.0^\circ\text{E}$)---to nine states (\texttt{NOR}, \texttt{SWE}, \texttt{DNK}, \texttt{IRL}, \texttt{GBR}, \texttt{NLD}, \texttt{DEU}, \texttt{AUT}, \texttt{LUX}). Similarly, \texttt{FRA} maps to \texttt{Cf5} (French Canadians, 1930, $47.0^\circ\text{N}, 72.0^\circ\text{W}$), \texttt{POL}/\texttt{CZE}/\texttt{SVK} collapse onto \texttt{Ch3} (Czechs, 1940), and \texttt{SVN}/\texttt{HRV}/\texttt{BIH}/\texttt{YUG} collapse onto \texttt{Ch1} (Serbs, 1950). The \texttt{WES} extension resolves English (1600), German (1941), Scandinavian, and Finnish societies, at the cost of substantially higher missingness on labour and housing variables (\texttt{EA050}--\texttt{EA081}).
+    \item \textit{Focal-year and ethnonym anachronisms.} In \citet{giuliano2018ancestral}, modern Israel (\texttt{ISR}) receives an average focal year of 248 CE because Modern Hebrew maps to \texttt{Cj3} (Ancient Hebrews, focal year 800 BCE) blended with 1950 Levantine Arab societies; Iceland (\texttt{ISL}) maps to \texttt{Cg2} (Viking-Age Icelanders, focal year 1100 CE); and New Zealand (\texttt{NZL}) maps to indigenous Maori (focal year 1820, $-35.0^\circ\text{S}, 175.0^\circ\text{E}$) rather than European-derived New Zealanders. In our artifact-cleaned coding, European-derived \texttt{NZL} inherits settler norms (\texttt{AUS}) and \texttt{ISR} is treated as missing on ancient \texttt{Cj3}, while Table~\ref{tab:robustness} verifies that unmodified raw GN2018 and the \texttt{WES} extension produce identical macro-clusters ($\text{ARI}=1.000$).
+    \item \textit{Exhaustive reliability screening across all 101 EA variables and 14 non-overlapping domains.} Strictly excluding the five \texttt{KII19} variables, we screened all remaining GN2018 EA variables across 14 candidate domains (\texttt{09\_screen\_all\_dplace.mjs}) on balanced coverage ($\ge 80\%$), Spearman--Brown reliability ($\rho_{\text{SB}} \ge 0.70$), and codebook validity. Exactly one non-overlapping domain passed all gates: \textit{Ancestral Marriage \& Residence} (\texttt{EA006}, \texttt{EA011}, \texttt{EA012}; coverage $51/53$, $\rho_{\text{SB}}=0.731$ clean, $0.70$ raw; max correlation $r=0.46$ with \texttt{lang} and $0.39$ with \texttt{fam}). The sole other domain clearing $\rho_{\text{SB}} \ge 0.70$---\textit{Real \& Movable Property Inheritance} (\texttt{EA074}, \texttt{EA076}; $\rho_{\text{SB}}=0.806$, W--E gap $\Delta=+0.216$)---failed the $80\%$ coverage bar ($42/53 = 79.2\%$ on \texttt{EA074}, $40/53$ on \texttt{EA076}), exhibited non-random missingness across the Central/Balkan borderland (\texttt{FIN, HUN, ROM, POR, SLO, CRO, BOS, SRB, MNE}, plus \texttt{RUS, FRA} on \texttt{EA076}), correlated strongly with \texttt{ea\_mar} ($r=0.659$), and carried Murdock's own codebook caveat preserved in D-PLACE metadata (``proved inadequate and in serious need of revision''); we report it as 15-facet sensitivity model \textbf{M4b} in Table~\ref{tab:dplace_models}. All remaining non-overlapping domains failed $\rho_{\text{SB}} \ge 0.70$ (Subsistence \texttt{EA001--005} $0.63$ Hellinger, or $0.76$ with \texttt{EA028/042} but turning medieval-coded \texttt{ISL} into a spurious outlier; Craft Specialization $0.65$; Settlement \& Politics $0.59$--$0.64$; Vernacular Housing $0.57$; Gendered Labour $0.49$; Political Succession \& High Gods $0.16$; Games $0.11$).
+\end{enumerate}
+
+\subsection{Udvardy/WWF Terrestrial Ecoregion Audit for Geographic Descent}
+\label{sec:wwf_audit}
+
+Because the baseline \texttt{gd} coding assigns each unit a single population-dominant biome and biogeographic realm---collapsing 53 units into five discrete categories---we audited the complete 1,674-row global Udvardy/WWF terrestrial ecoregion presence table (\texttt{Realm}, \texttt{Biome}, \texttt{Ecoregion}, \texttt{Country/Territory}; \citealp{udvardy1975classification,olson2001terrestrial}) covering all 53/53 units (with sub-national ecoregion subsets assigned to UK, German, Italian, Ukrainian, and Qu\'{e}bec regions). Head-to-head comparison against Copernicus ERA5 1991--2020 climate normals and log ecoregion-count differentials ($|\ln(1+n_i)-\ln(1+n_j)|$) reveals two decisive measurement artifacts in unweighted ecoregion presence lists:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textit{Ceiling saturation under flat ecoregion sets.} Computing flat Jaccard distance across WWF ecoregions saturates $80.4\%$ of all 1,378 pairs at $d=1.000$ (mean $0.944$, SD $0.143$) and drops dual-source correlation with ERA5 climate normals to $r=0.290$ ($\rho_{\text{SB}}=0.450$, failing the $0.70$ bar).
+    \item \textit{Country-size presence bias under hierarchical presence trees.} Nesting WWF ecoregions inside a four-level ultrametric tree ($\text{Realm} \to \text{Biome Family} \to \text{Biome} \to \text{Ecoregion}$) via Tree EMD removes ceiling saturation ($17.8\%$ at $d=1$) but introduces strong country-size bias ($r_{\text{size}}=0.632$; $0.626$ for multi-biome EMD) because continental states list dozens of sparsely inhabited ecological zones (\texttt{USA}: 92 ecoregions across 11 biomes; \texttt{RUS}: 50 across 8; \texttt{CAN}: 50 across 5; \texttt{AUS}: 40 across 9) whereas compact European units list one (\texttt{NLD, LUX, EST, LAT, HUN, SAR}). Consequently, unweighted WWF presence trees correlate less strongly with actual population-weighted ERA5 climate ($r=0.409$, $\rho_{\text{SB}}=0.581$) than the population-dominant biome+realm coding ($r=0.548$, $\rho_{\text{SB}}=0.708$, $r_{\text{size}}=0.100$).
+\end{enumerate}
+We therefore retain population-dominant biome+realm as our primary \texttt{gd} coding in M3a, and verify in Table~\ref{tab:robustness} that substituting WWF Hierarchical Tree EMD, WWF Multi-Biome EMD, WWF Flat Ecoregion Jaccard, or continuous ERA5 1991--2020 climate normals leaves the headline M3a partition 100\% invariant ($\text{ARI}=1.000$, zero units moved across all four).
+
+% =========================================================================
+\section{Methodology}
+\label{sec:method}
+% =========================================================================
+
+All computations are specified below in closed form and implemented in standalone, zero-dependency code (\texttt{paper/replication/run\_all.mjs}).
+
+\subsection{Facet Distance Metrics}
+
+Let $\mathcal{P} = \{(i,j) : 1 \le i < j \le N\}$ denote the set of $1,378$ unique pairs. Each facet $f \in \{1,\dots,F\}$ yields a symmetric dissimilarity matrix $d_f(i,j) \in [0,1]$:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Autosomal genetics:} $d_{\text{gen}}(i,j) = \sqrt{\max(0, F_{\mathrm{ST}}(i,j))} / \max_{(a,b)\in\mathcal{P}}\sqrt{\max(0, F_{\mathrm{ST}}(a,b))}$.
+    \item \textbf{Tree Earth Mover's Distance (\texttt{con, lang, scr, leg}):} Given an ultrametric classification tree $T$ with node heights $h(v) \in [0,1]$ ($h(\text{root})=1$, $h(\text{leaf})=0$) and unit share vectors $p_i, p_j$, propagate cumulative mass upward to every node $v$, $P_i(v) = \sum_{u \in \text{desc}(v)} p_i(u)$, and compute
+    \begin{equation}
+        d_T(p_i, p_j) = \frac{1}{2} \sum_{v \in T \setminus \{\text{root}\}} \big(h(\text{parent}(v)) - h(v)\big)\,|P_i(v) - P_j(v)|.
+    \end{equation}
+    \item \textbf{Compositional Hellinger (\texttt{food}):} Across four percentage compositions $q$ (alcoholic beverages, cooking fats, starch staples, and protein sources),
+    \[
+        d_{\text{food}}(i,j) = \frac{1}{4}\sum_q \sqrt{\frac{1}{2}\sum_k \left(\sqrt{p_{iqk}/100} - \sqrt{p_{jqk}/100}\right)^2}.
+    \]
+    \item \textbf{Total Variation Distance (\texttt{ea\_mar}):} Averaged over \texttt{EA006}, \texttt{EA011}, and \texttt{EA012} probability distributions renormalized over non-missing categories, $d_{\text{TVD}}(p,q) = \frac{1}{2}\sum_k |p_k - q_k|$.
+    \item \textbf{Weighted Set Ruzicka + Overlap (\texttt{cal}):} $d_{\text{cal}}(i,j) = \frac{1}{2}\big(1 - \frac{\sum_k \min(h_{ik}, h_{jk})}{\sum_k \max(h_{ik}, h_{jk})}\big) + \frac{1}{4}\big(1 - \sum_k \min(g_{ik}, g_{jk})\big) + \frac{1}{4}\big(1 - \sum_k \min(x_{ik}, x_{jk})\big)$, where $h$ are holiday weights, $g$ gift-bringer shares, and $x$ Christmas-date shares.
+    \item \textbf{Continuous Multi-Indicator (\texttt{fam, learn, civ, ind}):} Over jointly observed indicators $m \in \mathcal{M}_{ij}^f$, $d_f(i,j) = \frac{1}{|\mathcal{M}_{ij}^f|}\sum_{m \in \mathcal{M}_{ij}^f} \frac{|x_{im} - x_{jm}|}{\max_u x_{um} - \min_u x_{um}}$, with ranges evaluated strictly over the 53-unit core sample.
+\end{itemize}
+
+\subsection{Redundancy Discounting, Spread Normalization, and Influence}
+
+Let $r_{fg}$ be the Pearson correlation between pairwise distance vectors $d_f$ and $d_g$ over jointly observed pairs, and let $\sigma_f$ be the standard deviation of $d_f$. To prevent highly collinear facets from receiving redundant weight, each facet's target voice is discounted by one plus its summed positive correlations with all other facets:
+\begin{equation}
+    w_f^{\text{RED}} = \frac{u_f^{-1}}{\sum_{g=1}^F u_g^{-1}}, \qquad u_f = 1 + \sum_{g \neq f} \max(0, r_{fg}),
+\end{equation}
+defining the effective number of independent facets $N_{\text{eff}} = \sum_{f=1}^F u_f^{-1}$. Because raw facets differ in variance, applied aggregation coefficients scale target voices by inverse dispersion, $\omega_f = (w_f^{\text{RED}}/\sigma_f) / \sum_g (w_g^{\text{RED}}/\sigma_g)$, and combine pairwise distances under \citet{gower1971general} missing-data rescaling:
+\begin{equation}
+    M_0(i,j) = \frac{\sum_{f \in \mathcal{O}_{ij}} \omega_f\, d_f(i,j)}{\sum_{f \in \mathcal{O}_{ij}} \omega_f},
+\end{equation}
+where $\mathcal{O}_{ij}$ is the set of facets observed for both $i$ and $j$. Each facet's realized variance share (effective influence) decomposes $\mathrm{Var}(M_0)$ exactly into contributions summing to 1:
+\begin{equation}
+    \text{INF}_f = \frac{\mathrm{Cov}(p_f, M_0)}{\mathrm{Var}(M_0)}, \qquad p_f(i,j) = \begin{cases} \frac{\omega_f}{\sum_{g \in \mathcal{O}_{ij}} \omega_g}\,d_f(i,j) & f \in \mathcal{O}_{ij}, \\ 0 & \text{otherwise.} \end{cases}
+\end{equation}
+
+\paragraph{Reliability and Attenuation Correction.}
+Because measurement error attenuates observed inter-facet correlations $r_{fg}$, we also evaluate a Spearman disattenuation variant substituting $\tilde{r}_{fg} = \min(1, r_{fg}/\sqrt{\rho_f \rho_g})$ into $u_f$. We retain unattenuated \texttt{RED} as our primary weighting to avoid finite-sample variance inflation when reliability estimates $\rho_f$ are themselves modest (e.g., \texttt{food} $\rho_{\text{SB}}=0.404$, \texttt{learn} $\rho_{\text{SB}}=0.491$) and because single-source dual checks overstate reliability under Spearman--Brown $k=2$; Table~\ref{tab:robustness} reports Rule 6 attenuation under both $\rho_{\text{SB}}$ and raw $r_{12}$ and shows exact partition invariance ($\text{ARI}=1.000$).
+
+\subsection{Outliers, Bootstrap Consensus Tree, and Macro-Partitioning}
+
+\paragraph{Outlier Detection.}
+For each unit $i$, compute its mean distance to all other units, $\bar{d}_i = \frac{1}{N-1}\sum_{j \neq i} M_0(i,j)$, and its robust MAD-standardized score $z_i = 0.6745\,(\bar{d}_i - \mathrm{med}(\bar{d})) / \mathrm{MAD}(\bar{d})$. Units exceeding $z_i > 3.5$ are flagged as statistical outliers ($\text{OUT}_0$).
+
+\paragraph{Facet-Resampling Bootstrap and Average Consensus.}
+Following the phylogenetic bootstrap \citep{felsenstein1985confidence} and average consensus \citep{lapointe1997average}, we draw $B=300$ deterministic resamples (Park--Miller LCG, seed 31) of $F$ facets with replacement. Within each draw $b$, redundant copies correlate at $r=1$ so duplicates share one voice under the \texttt{RED} formula; the resulting distance matrix $M^{(b)}$ is clustered by UPGMA (average linkage), and every pair's ultrametric merge height $h^{(b)}(i,j)$ is accumulated. The headline consensus tree clusters the mean merge-height matrix $H = \frac{1}{B}\sum_{b=1}^B h^{(b)}$ by UPGMA. Per-unit bootstrap support is the share of draws placing unit $i$ in its headline macro-cluster; clade support is the share of draws recovering the exact subtree. Because the baseline browser procedure holds $\text{OUT}_0$ fixed across draws, we also report per-draw outlier recomputation as a sensitivity check.
+
+\paragraph{Macro-Cluster Cut Rule, Econometric Dyadic Inference, and Non-Hierarchical Diagnostics.}
+Setting outliers aside, the tree is cut at the smallest $k \ge 2$ yielding at least two non-outlier clusters of size $\ge 4$ (remaining fragments of size $<4$, if any, join the outlier group). Labels are oriented deterministically via anchor sets (\{\texttt{FRA, ENG, BAV}\} $\to$ Latin/Roman West; \{\texttt{RUS, SRB, BUL}\} $\to$ Byzantine East). Tree fidelity is assessed by cophenetic correlation $r_{\text{coph}}$, cluster cohesion by average silhouette width \citep{rousseeuw1987silhouettes}, partition agreement by Adjusted Rand Index \citep[ARI;][]{hubert1985comparing}, matrix correspondence by 1,000-permutation Mantel and partial Mantel tests controlling for $\ln(1+\text{km})$ \citep{mantel1967detection,smouse1986multiple}, and statistical significance against chance clustering by a 1,000-draw null model that independently permutes unit labels across every facet before recomputing $M_0$, UPGMA clustering, silhouette width, and $r_{\text{coph}}$.
+
+To address critiques that partial Mantel tests can exhibit anticonservative Type-I error under spatial autocorrelation \citep{guillot2013dismantling} and that hierarchical algorithms impose tree topology onto continuous gradients, we supplement the core pipeline with four independent validation frameworks implemented in \texttt{paper/replication/run\_bulletproof.mjs}: (i) dyadic OLS regressions with exact two-way unit-clustered variance estimation \citep{cameron2011robust,aronow2015cluster}, where the meat matrix $B_{\text{dyadic}} = \sum_{i=1}^N s_i s_i' - \sum_{e \in \mathcal{P}} (x_e \hat{e}_e)(x_e \hat{e}_e)'$ ($s_i = \sum_{j \neq i} x_{ij}\hat{e}_{ij}$) accounts for arbitrary correlation across all dyads sharing a region ($t$-inference with $N-1$ degrees of freedom); (ii) \citet{anderson2001new} Permutational MANOVA (PERMANOVA, 1,000 permutations) decomposing squared composite distances $\mathrm{SS}_T = \frac{1}{N}\sum_{i<j} M_0(i,j)^2$ into between- and within-cluster shares ($R^2$, pseudo-$F$); (iii) non-hierarchical Partitioning Around Medoids \citep[PAM $k$-medoids, BUILD+SWAP;][]{kaufman1990finding}; and (iv) Classical Metric Multidimensional Scaling / Principal Coordinates Analysis \citep[PCoA;][]{gower1966some} via Jacobi eigendecomposition of $-\frac{1}{2}J M_0^{(2)} J$.
+
+\subsection{Systematics of Bullet-Proofing Legacy Comparative Datasets}
+\label{sec:systematics}
+
+Synthesizing the failure modes uncovered across D-PLACE ethnography, Udvardy/WWF biogeography, AADR genomics, and historical survey compilations yields an eight-point general protocol for bullet-proofing legacy comparative datasets (documented in full in \texttt{paper/SYSTEMATICS\_LEGACY\_DATASETS.md}):
+\begin{enumerate}[leftmargin=1.5em,itemsep=1.5pt]
+    \item \textit{Proxy-collapse audit:} Verify one-to-many crosswalks against raw source societies (e.g., nine NW European states collapsing onto Dutch \texttt{Cg1}) and confirm invariance across extended releases (\texttt{WES}).
+    \item \textit{Focal-year and ethnonym audit:} Screen observation dates and population-identity mappings (\texttt{ISR} 800 BCE, \texttt{ISL} 1100 CE, \texttt{NZL} 1820 Maori) and report both raw and artifact-cleaned runs.
+    \item \textit{Upstream double-counting firewall:} Audit derived literature indices (e.g., \texttt{KII19} embedding five EA variables) before admitting raw legacy items, and apply redundancy discounting (\texttt{RED}).
+    \item \textit{Pre-registered reliability, spatial-balance, and codebook-caveat gating:} Enforce ex ante thresholds ($\rho_{\text{SB}} \ge 0.70$, $\ge 80\%$ spatially balanced coverage, codebook integrity) across all candidate domains rather than post-hoc variable selection.
+    \item \textit{Ceiling-saturation and geographic-size diagnostics:} Test categorical/set distance matrices for ceiling saturation ($\%\,d=1$) and area-count bias ($r_{\text{size}}$), validated against continuous physical benchmarks (ERA5).
+    \item \textit{Granularity, imputed-mixture, and threshold invariance:} Re-estimate under sovereign-state collapse ($N=44, 43, 40$), direct-sample-only subsets ($N=25/26$ AADR plus 30-country EuroIBD), and outlier-cutoff sweeps ($z=2.5$ to $\infty$).
+    \item \textit{Dyadic dependence, non-hierarchical geometry, and permutation nulls:} Pair hierarchical trees with 1,000-draw independent-facet nulls, two-way unit-clustered dyadic OLS, PERMANOVA, PAM $k$-medoids, and Classical PCoA.
+    \item \textit{FAIR archival stewardship:} Preserve exact versioned raw snapshots, licenses, and DOIs (such as D-PLACE CLDF v3.3) alongside zero-dependency deterministic replication scripts.
+\end{enumerate}
+
+% =========================================================================
+\section{Main Results}
+\label{sec:results}
+% =========================================================================
+
+\subsection{Three-Group Macro-Structure and Sub-Group Profile}
+
+Figure~\ref{fig:dendro} presents the 53-unit average-consensus UPGMA dendrogram for our primary 14-facet specification (\textbf{M3a}), and Figure~\ref{fig:map} maps the resulting geographic distribution across Europe, North America, Oceania, Israel, and the Ashkenazi diaspora. The tree faithfully reproduces the underlying composite distance matrix (cophenetic correlation $r_{\text{coph}} = 0.8481$; single-tree $r_{\text{coph}} = 0.8552$) across $N_{\text{eff}} = 3.47$ effective independent facets.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figures/fig1_dendrogram.pdf}
+    \caption{Average-consensus UPGMA dendrogram across 53 units and 14 facets (M3a). Leaf markers distinguish macro-clusters in grayscale; right-hand badges report per-unit bootstrap support across 300 facet resamples (or robust outlier $z$-scores for \texttt{ISR} and \texttt{ASH}); internal node numbers show exact clade support ($\ge 45\%$ for clades of size $\ge 4$).}
+    \label{fig:dendro}
+\end{figure}
+
+At the robust outlier threshold $z > 3.5$, exactly two units separate at the base of the tree (100\% clade support): Israel ($z = 4.35$) and the Ashkenazi diaspora ($z = 7.95$), forming a distinct \textbf{Hebraic outlier group} ($n=2$). Among the remaining 51 units, the macro-cut at $k=4$ ($h \approx 0.37$) separates two broad continental groupings with 77\% clade support for the Western branch:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Latin/Roman West ($n=38$):} Encompasses all Germanic, Romance, Celtic, Nordic, Baltic, and Western/Catholic Slavic European units together with all five overseas Anglosphere and Francophone settler units (\texttt{USA}, \texttt{CAN}, \texttt{QUE}, \texttt{AUS}, \texttt{NZL}). Core Western, Alpine, Nordic, Iberian, Italian, and Anglosphere units achieve 92--100\% bootstrap support, while the nine Central European and Baltic units (\texttt{SLO}, \texttt{CRO}, \texttt{HUN}, \texttt{EST}, \texttt{POL}, \texttt{BOH}, \texttt{SLK}, \texttt{LAT}, \texttt{LIT}) sit as a cohesive transitional clade with 53--65\% Western support (and \texttt{FIN} 73\%, \texttt{ISL} 80\%).
+    \item \textbf{Byzantine East ($n=13$):} Encompasses the East Slavic core (\texttt{RUS}, \texttt{BLR}, \texttt{UKR}, \texttt{GAL}; 90\% support, 92\% internal clade support), the Orthodox and Ottoman-legacy Balkans (\texttt{SRB}, \texttt{MNE}, \texttt{BOS}, \texttt{MAC}, \texttt{BUL}; 89--92\%), Moldova (\texttt{MOL}, 92\%), Romania (\texttt{ROM}, 66\%), Greece (\texttt{GRE}, 78\%), and Albania (\texttt{ALB}, 77\%).
+\end{itemize}
+
+Crucially, zero units are unresolved ($<50\%$ support): the lowest non-outlier support in M3a is Croatia (53\%) and Slovenia (54\%), rising to 73\% and 74\% in the 13-facet baseline M1 (Appendix Table~\ref{tab:units_all}). Average silhouette width is $0.3004$ ($0.3115$ in M1). Across finer cuts ($k=2,\dots,15$; Figure~\ref{fig:null_sil}, Panel~B), silhouette exhibits a broad minimum at $k=6$--$8$ ($0.205$--$0.215$) before rising to local peaks at $k=9$ ($0.253$) and $k=14$ ($0.278$). At $k=9$, the West resolves into a Northwestern/Central/Anglosphere core ($n=22$), a Catholic/Protestant Central--Baltic belt ($n=9$), a Mediterranean Romance group (\texttt{NIT, MEZ, SAR, POR, ESP}), and a Nordic-periphery pair (\texttt{ISL, FIN}), while the East separates a Slavic--Balkan--Danubian block ($n=11$) from Greece and Albania.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/fig2_cluster_map.pdf}
+    \caption{Geographic distribution of macro-clusters in M3a across 46 European units and four inset panels (North America, Oceania, Israel, and the non-territorial Ashkenazi diaspora). Dotted outlines highlight borderland units with leaning bootstrap support (50--80\%), tracing the historical Latin--Byzantine and post-communist transition belt from Finland through the Baltics, Central Europe, and the western Balkans.}
+    \label{fig:map}
+\end{figure}
+
+\subsection{Facet Variance Decomposition and What Drives the West--East Divide}
+
+Figure~\ref{fig:inf_corr} and Table~\ref{tab:separation} dissect which facets actually drive the composite distance matrix and separate the three macro-groups. A striking divergence emerges between a facet's total variance share (\texttt{INF}) and its specific contribution to the West--East boundary ($\Delta = \bar{d}_{\text{between W--E}} - \bar{d}_{\text{within W,E}}$):
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/fig3_influence_corr.pdf}
+    \caption{Panel A compares each facet's realized variance share (\texttt{INF}) against its redundancy-discounted target voice (\texttt{RED}) in M3a; asterisks mark the four church-linked facets (35.9\% combined \texttt{INF}). Panel B displays the $14\times 14$ inter-facet Mantel correlation matrix, highlighting the dense $4\times 4$ ecclesiastical block ($r=0.38$--$0.76$) and its linkages to family/kinship, civic trust, and individualism.}
+    \label{fig:inf_corr}
+\end{figure}
+
+\input{tables/tab3_clusters_sep.tex}
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textit{The ecclesiastical--cultural block drives the West--East split.} Architecture ($\Delta=+0.448$, single-facet $\text{ARI}=0.746$), Confession ($\Delta=+0.358$, $\text{ARI}=0.456$), Family \& kinship ($\Delta=+0.356$, $\text{ARI}=0.569$), Festive calendar ($\Delta=+0.306$, $\text{ARI}=0.783$), and Script ($\Delta=+0.299$, $\text{ARI}=0.767$) generate the sharpest West--East separation. As Panel~B of Figure~\ref{fig:inf_corr} shows, the four church-linked facets form a tightly correlated block ($r=0.38$--$0.76$) that correlates further with \texttt{fam} ($r=0.41$--$0.57$), consistent with \citet{schulz2019church}. Because redundancy discounting downweights these correlated facets' target voices (\texttt{RED} $=4.8\%$--$6.2\%$), their realized variance share nevertheless sums to $35.9\%$ owing to their strong mutual covariance with $M_0$.
+    \item \textit{Legal family dominates total variance without separating West from East.} Because legal family disagrees strongly with most other facets (highest correlation $r=0.36$ with \texttt{gen}), redundancy discounting grants it the largest target voice ($12.4\%$) and largest realized variance share ($14.4\%$). Yet its West--East gap is slightly negative ($\Delta=-0.019$, alone $\text{ARI}=0.065$) because Common Law (\texttt{ENG, IRL, USA, CAN, AUS, NZL}) and the three Western Civil subfamilies (Romanistic, Germanic, Nordic) create greater internal variance inside the West ($\bar{d}_W = 0.538$) than across the West--East divide ($\bar{d}_{WE}=0.501$).
+    \item \textit{D-PLACE Ancestral Marriage \& Residence reinforces the cleavage modestly and non-redundantly.} The newly admitted \texttt{ea\_mar} facet exhibits a clear positive West--East separation gap ($\Delta=+0.136$; alone $\text{ARI}=0.227$) reflecting the transition from Western European neolocal/ambilocal residence without bridewealth toward Eastern and Balkan virilocal/patrilocal and dowry/bridewealth norms, while contributing $2.3\%$ realized variance share and correlating only moderately with \texttt{lang} ($0.46$), \texttt{fam} ($0.39$), and \texttt{ind} ($0.37$).
+    \item \textit{Nature facets contribute minor West--East separation.} Autosomal genetics holds the second-largest total variance share ($10.7\%$) driven heavily by Hebraic outliers (mean distance $0.617$ from core units) and Europe's North--South Mediterranean cline, but produces minimal West--East separation ($\Delta=+0.034$, alone $\text{ARI}=0.097$). Geographic descent yields $\Delta=+0.003$ (alone $\text{ARI}=0.064$).
+\end{enumerate}
+
+\subsection{Nature vs.\ Nurture and Spatial Autocorrelation}
+
+Table~\ref{tab:mantel} and Figure~\ref{fig:ibd} report 1,000-permutation Mantel and partial Mantel tests contrasting all 53 core units against the 46 homeland European units (excluding the five overseas settler units and two Hebraic populations).
+
+\input{tables/tab4_mantel.tex}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figures/fig5_ibd_vs_culture.pdf}
+    \caption{Pairwise normalized autosomal genetic distance ($\sqrt{F_{\mathrm{ST}}}$) plotted against composite Nurture distance (12 facets, RED weights) across all 1,378 pairs in M3a. Solid line: OLS fit across all 53 units ($r=0.490$, partial $r\mid\ln\text{km}=0.438$); dashed line: OLS fit across 46 homeland European units ($r=0.397$, partial $r\mid\ln\text{km}=0.094$, $p=0.136$).}
+    \label{fig:ibd}
+\end{figure}
+
+The contrast between the two columns of Table~\ref{tab:mantel} is striking. Within homeland Europe ($n=46$, $1,035$ pairs), autosomal genetic distance correlates strongly with log great-circle distance ($r=0.613$, $p \le 0.001$), reproducing \citet{novembre2008genes}, and composite Nurture distance likewise exhibits spatial autocorrelation ($r=0.547$, $p \le 0.001$). Consequently, the raw correlation between Genetics and Nurture ($r=0.397$, $p \le 0.001$) and between composite Nature and Nurture ($r=0.327$, $p \le 0.001$) collapses to statistical insignificance once $\ln(1+\text{km})$ is controlled: partial Mantel $r_{\text{Gen,Nur}\mid\ln\text{km}} = 0.094$ ($p=0.136$) and $r_{\text{Nat,Nur}\mid\ln\text{km}} = 0.046$ ($p=0.274$). Within contiguous Europe, genetic distance provides virtually no independent predictive information about cultural and institutional distance beyond physical proximity.
+
+When the overseas Anglosphere and Hebraic populations enter the frame ($n=53$, $1,378$ pairs), however, partial Mantel correlations jump to $r_{\text{Gen,Nur}\mid\ln\text{km}} = 0.438$ ($p \le 0.001$) and $r_{\text{Nat,Nur}\mid\ln\text{km}} = 0.299$ ($p=0.006$). Figure~\ref{fig:ibd} illustrates the mechanism: Anglosphere pairs (open triangles) sit at large geographic distances from Europe yet retain low genetic and low cultural distance to Britain and Western Europe, whereas Hebraic pairs (filled diamonds) combine elevated genetic differentiation with distinctive script, confessional, and calendar institutions. Transoceanic migration and diaspora persistence decouple vertical transmission from physical geography, precisely as theorized by \citet{spolaore2009diffusion}.
+
+Panel~B of Table~\ref{tab:mantel} rules out two key genetic confounders. First, restricting strictly to the 26 directly sampled AADR populations (zero mixture approximations; 25 homeland European units excluding \texttt{ASH}) yields an even sharper collapse inside Europe: raw $r_{\text{Gen,Nur}} = 0.249$ ($p=0.002$) drops to $r_{\text{Gen,Nur}\mid\ln\text{km}} = 0.006$ ($p=0.455$; Nature--Nurture $r=0.019$, $p=0.414$), proving that spatial confounding is not an artifact of mixture-coded genetic pools. Second, replacing deep autosomal $F_{\mathrm{ST}}$ with recent 1,000--3,000-year IBD sharing \citep[normalized $-\ln(\text{cM})$ from][across 30 overlapping European core units, 435 pairs]{ralph2013geography} reproduces the spatial cline ($r_{\text{IBD},\ln\text{km}} = 0.636$), drops raw IBD--Nurture correlation from $0.476$ to a modest residual $r_{\text{IBD,Nur}\mid\ln\text{km}} = 0.154$ ($p=0.043$, reflecting heightened Slavic/Balkan recent IBD sharing), and leaves M3a macro-clusters 100\% unchanged ($\text{ARI}=1.000$).
+
+Table~\ref{tab:dyadic_perm} confirms these findings under formal econometric two-way unit-clustered dyadic inference \citep{cameron2011robust,aronow2015cluster} and \citet{anderson2001new} PERMANOVA. Within homeland Europe (Columns~5--8), adding $\ln(1+\text{km})$ collapses the OLS genetic slope from $0.241^{**}$ ($\text{SE}=0.088$) to an insignificant $0.060$ ($\text{SE}=0.073$, $p=0.411$), while $\ln(1+\text{km})$ enters strongly ($0.077^{***}$, $R^2=0.305$). Most tellingly, when the eight strictly non-ecclesiastical Nurture facets (\texttt{lang, leg, fam, learn, civ, ind, food, ea\_mar}) are regressed jointly on autosomal genetics, $\ln(1+\text{km})$, and the four-facet Church distance ($d_{\text{ch4}}$; Column~8), the ecclesiastical block strongly predicts non-church cultural divergence ($0.159^{***}$, $\text{SE}=0.036$, lifting $R^2$ to $0.472$) whereas autosomal genetics remains statistically insignificant ($0.089$, $p=0.095$). Across all 53 units (Columns~1--4), both genetics ($0.186^{**}$) and Church-4 ($0.213^{***}$) remain significant because transoceanic Anglosphere and Hebraic populations carry ancestry and institutions jointly across oceans. Finally, Panel~B's PERMANOVA shows that the three-group macro-partition explains $38.1\%$ of total squared distance variance ($F(2,50)=15.38$, $p \le 0.001$), the two-group West--East split explains $30.1\%$ among the 51 core units ($F(1,49)=21.05$, $p \le 0.001$), and the nine-subgroup cut explains $69.0\%$ ($F(8,44)=12.26$, $p \le 0.001$).
+
+\input{tables/tab7_dyadic_perm.tex}
+
+% =========================================================================
+\section{Robustness, Counterfactuals, and Validity Tests}
+\label{sec:robust}
+% =========================================================================
+
+Because hierarchical clustering always returns a tree even on pure noise, Table~\ref{tab:robustness}, Figure~\ref{fig:null_sil}, Figure~\ref{fig:pcoa}, Table~\ref{tab:dplace_models}, and Table~\ref{tab:outer} subject the M3a taxonomy to a comprehensive battery of statistical validity, granularity, non-hierarchical, biogeographic, counterfactual, and boundary tests.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/fig4_null_silhouette.pdf}
+    \caption{Panel A compares the observed M3a average silhouette ($0.300$) against 1,000 draws of an independent-facet permutation null (mean $0.104$, 95th percentile $0.145$, $p=0.001$). Panel B traces average silhouette width across tree cuts $k=2,\dots,15$ relative to the \citet{kaufman1990finding} weak-structure benchmark ($0.25$).}
+    \label{fig:null_sil}
+\end{figure}
+
+\input{tables/tab5_robustness.tex}
+
+\paragraph{1. Null Permutation Model (1,000 Draws).}
+Permuting unit labels independently within each of the 14 facets 1,000 times yields a null silhouette distribution with mean $0.1037$ ($\text{SD}=0.0241$, 95th percentile $0.1448$, maximum $0.1846$) and a null cophenetic distribution with mean $0.6412$ (95th percentile $0.7089$, maximum $0.7611$). Not a single permutation approaches the observed M3a silhouette ($0.3004$, $p=0.001$) or cophenetic correlation ($0.8481$, $p=0.001$). Despite falling in the ``weak structure'' band in absolute terms, the European macro-structure is overwhelmingly non-random.
+
+\paragraph{2. Leave-One-Facet-Out and Church-Package Ablation.}
+In the 13-facet core baseline (M1), dropping any single facet leaves the 53-unit partition $100\%$ unchanged ($13/13$ exact, $\text{ARI}=1.000$). In 14-facet M3a, $12/14$ single-facet drops are exact ($\text{ARI}=1.000$); the sole exceptions are dropping \texttt{art} or \texttt{cal} individually, which shifts the nine Central/Baltic Catholic and Protestant borderland units plus \texttt{ALB}/\texttt{GRE} ($\text{ARI}=0.449$). Dropping all four church-linked facets (\texttt{con, scr, art, cal}) simultaneously yields $\text{ARI}=0.457$ ($\text{ARI}=0.417$ in M1), shifting the entire Central/Baltic post-communist rim (\texttt{EST, LAT, LIT, POL, BOH, SLK, HUN, SLO, CRO}) into the Eastern cluster. This counterfactual confirms both that the Latin--Byzantine ecclesiastical package anchors Central Europe and the Baltics to the West, and that an underlying post-Soviet/Hajnal institutional cline links Eastern and Central Europe once ecclesiastical heritage is removed.
+
+\paragraph{3. Linkages, Weightings, Rule 6 Attenuation, and Proxy Checks.}
+The M3a headline partition is $100\%$ invariant ($\text{ARI}=1.000$, zero units moved) to switching from UPGMA to Ward.D2 linkage, equal facet weights ($1/14$ per facet), Rule 6 reliability-attenuated redundancy weights under either Spearman--Brown $\rho_{\text{SB}}$ or raw $r_{12}$ on dual-checked facets, Nurture-only clustering under \texttt{RED} weights, and excluding the Ashkenazi civic-trust proxies (which lifts \texttt{ASH}'s outlier $z$-score from $7.95$ to $9.59$). Under equal-weighted Nurture-only clustering, only Bosnia and Albania shift ($\text{ARI}=0.962$). Complete linkage ($\text{ARI}=0.523$) splits the East Slavic--Danubian core (\texttt{RUS, BLR, GAL, UKR, ROM, MOL, BUL}) into a separate branch on M3a (though matching at $\text{ARI}=1.000$ on M1), while single linkage exhibits classic chaining ($\text{ARI}=0.508$). Clustering on Nature alone (\texttt{gen + gd}) yields a completely different North--South/biogeographic partition ($\text{ARI}=0.064$). Recomputing MAD outliers inside each of the 300 bootstrap draws yields $59/300$ exact draws ($101/300$ in M1) and an identical consensus partition.
+
+\paragraph{4. D-PLACE Ethnographic Atlas Model Comparison.}
+Table~\ref{tab:dplace_models} compares all six D-PLACE integration architectures alongside M1. Enriching \texttt{fam} (+\texttt{EA006, EA012}, lifting \texttt{fam} $\rho_{\text{SB}}$ from $0.56$ to $0.64$) and \texttt{food} (+\texttt{EA001--005}) in \textbf{M2} yields $\text{ARI}=1.000$ vs.\ M1 with zero units moved. Adding standalone \textit{Ancestral Subsistence Composition} (\texttt{EA001--005}, \textbf{M3b}) likewise gives $\text{ARI}=1.000$ and raises cophenetic correlation to $0.8832$, whereas expanding subsistence with \texttt{EA028}/\texttt{EA042} (\textbf{M3c}) shifts medieval-coded Iceland (\texttt{ISL}) to outlier ($\text{ARI}=0.943$). Adding both \texttt{ea\_mar} and \texttt{ea\_sub} simultaneously (\textbf{M4a}, 15 facets) preserves $\text{ARI}=1.000$ but degrades LOFO stability ($6/15$) and introduces one unresolved unit (minimum support $42\%$). Similarly, adding \textit{Real \& Movable Property Inheritance} (\texttt{EA074/076}) alongside \texttt{ea\_mar} in \textbf{M4b} (15 facets) preserves $\text{ARI}=1.000$ (zero units moved, $80/300$ exact draws) but drops minimum support to $47\%$ due to its $42/53$ borderland missingness, confirming \textbf{M3a} as the cleanest primary specification. Importantly, replacing our artifact-cleaned GN2018 coding in M3a with either unmodified raw GN2018 EE+Siberia or the \texttt{WES} extension leaves the headline partition completely unchanged ($\text{ARI}=1.000$, Table~\ref{tab:robustness}).
+
+\input{tables/tab2_dplace_models.tex}
+
+\paragraph{5. Sovereign-State Granularity Collapse, Non-Hierarchical Validation, Outlier Sweep, and Biogeographic Substitutions.}
+The lower block of Table~\ref{tab:robustness} reports four additional stress tests targeting the main methodological threats to cross-regional clustering:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item \textit{Sovereign-state collapse ($N=44$, $43$, and $40$).} Collapsing all sub-national German, UK, Italian, Ukrainian, and Canadian regions into single sovereign states (\texttt{DEU, GBR, ITA, UKR, CAN}) and rerunning the full 14-facet pipeline from scratch yields an exact match to M3a ($\text{ARI}=1.000$, zero units moved) across all three variants: sovereign states plus \texttt{ASH} ($N=44$, $\text{sil}=0.275$, Church-4 $\text{INF}=38.4\%$, Church-4 drop $\text{ARI}=0.376$), pure sovereign states excluding the non-territorial diaspora ($N=43$, $\text{sil}=0.270$, Church-4 drop $\text{ARI}=0.347$), and further collapsing all five Anglosphere units into one overseas bloc ($N=40$, $\text{sil}=0.272$, Church-4 drop $\text{ARI}=0.311$). Unequal sub-national granularity does not manufacture the West--East boundary. (On the 38 European sovereign states alone, partial Mantel $r_{\text{Gen,Nur}\mid\ln\text{km}}$ is a modest $0.163$--$0.180$, $p=0.021$--$0.028$, still far smaller than the unadjusted $r=0.45$.)
+    \item \textit{Non-hierarchical PAM ($k$-medoids) and Classical PCoA.} Running non-hierarchical PAM $k$-medoids ($k=2$) on the 51 non-outlier units selects North Germany (\texttt{NGR}) and Serbia (\texttt{SRB}) as optimal medoids ($\text{sil}=0.2968$) and matches the UPGMA West--East partition at $\text{ARI}=0.841$, differing only on the two lowest-support borderlands (\texttt{SLO, CRO}, 53--54\% bootstrap support). (Unconstrained PAM $k=3$ on all 53 units penalizes tiny two-unit clusters and splits the West into North/Mediterranean \texttt{MEZ} at lower $\text{sil}=0.208$, independently validating outlier set-aside.) Figure~\ref{fig:pcoa} plots the Classical Metric MDS / PCoA embedding of $M_0$: the top three axes capture $60.9\%$ of total positive distance variance ($\text{PC1}=30.7\%$, $\text{PC2}=17.8\%$, $\text{PC3}=12.4\%$; 2D Shepard $r=0.876$, 3D $r=0.934$). Among the 51 non-outliers, PC1 alone accounts for $35.2\%$ of variance and correlates at $|r|=0.858$ with the Latin--Byzantine split, confirming that the West--East cleavage is the dominant metric axis even without imposing any tree topology.
+    \item \textit{Outlier threshold sweep ($z=2.5$ to no removal).} Varying the MAD outlier cutoff across $z > 4.0$ and completely disabling outlier removal ($z=\infty$) reproduces the exact M3a partition ($\text{ARI}=1.000$, zero units moved, $\text{sil}=0.3004$) because UPGMA naturally isolates \texttt{ISR} and \texttt{ASH} at the root. Lowering the threshold to $z > 3.0$ or $z > 2.5$ moves only \texttt{ALB} ($\text{ARI}=0.979$) or \texttt{ALB, GRE} ($\text{ARI}=0.962$) into the outlier set while keeping the West--East boundary intact.
+    \item \textit{WWF ecoregion and continuous ERA5 substitutions for \texttt{gd}.} Substituting the audited 1,674-row WWF terrestrial ecoregion table (Hierarchical Tree EMD, Multi-Biome EMD, or Flat Ecoregion Jaccard) or continuous Copernicus ERA5 1991--2020 climate normals in place of the baseline dominant biome+realm \texttt{gd} produces $\text{ARI}=1.000$ (zero units moved) in every single specification.
+\end{itemize}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.94\textwidth]{figures/fig6_pcoa_space.pdf}
+    \caption{Classical Metric Multidimensional Scaling (PCoA) of the 53-unit composite distance matrix $M_0$ (M3a). PC1 ($30.7\%$ variance; $35.2\%$ among the 51 non-outliers, $|r|=0.858$ with West--East membership) separates the Latin/Roman West from the Byzantine East, with Central European and Baltic borderlands (\texttt{EST, POL, HUN, SLO, CRO, ROM}) bridging the center; PC2 ($17.8\%$) separates the Hebraic outliers (\texttt{ISR, ASH}) and overseas Anglosphere. Outer rings mark the two PAM $k=2$ medoids (\texttt{NGR} and \texttt{SRB}).}
+    \label{fig:pcoa}
+\end{figure}
+
+\paragraph{6. Outer-Rim Boundary Test (58 Units).}
+Adding five circum-Mediterranean and Caucasus neighbours (\texttt{TUR, GEO, ARM, LBN, MAR}; Table~\ref{tab:outer}) tests whether Europe's boundaries are artifacts of a truncated geographic frame. Two substantive results emerge. First, in 14-facet M3a, the top macro-cut ($k=3$) separates all 52 Christian-heritage units (including Georgia and Armenia, whose nearest neighbours are Moldova, Serbia, and Montenegro at $d=0.249$--$0.280$) from a four-unit Levantine--Anatolian--Balkan rim (\texttt{TUR, LBN, ISR, ALB}) plus two outliers (\texttt{ASH} $z=6.87$, \texttt{MAR} $z=3.88$); inside the 52-unit Christian-heritage branch, the Latin West ($n=38$) vs.\ Byzantine East split remains completely intact (and in 13-facet M1, all 51 core non-outliers match at $\text{ARI}=1.000$ directly at $k=3$). Second, Israel's outlier $z$-score drops sharply from $4.35$ to $2.73$ once Levantine neighbours enter the frame, pairing closest to Lebanon ($0.283$), Turkey ($0.319$), and Morocco ($0.325$), whereas the non-territorial Ashkenazi diaspora remains an extreme statistical outlier ($z=6.87$) owing to its distinct combination of Levantine-admixed autosomal ancestry, Hebrew script and calendar, and European/North American institutional profile.
+
+\input{tables/tab6_outer_rim.tex}
+
+% =========================================================================
+\section{Limitations}
+\label{sec:limits}
+% =========================================================================
+
+Six limitations bound the interpretation of these findings and define priorities for future work:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+    \item \textit{Modest silhouette and clinal continuity.} An average silhouette of $0.300$ ($0.312$ in M1) lies in the ``weak structure'' range ($0.26$--$0.50$) of \citet{kaufman1990finding}. While decisively rejecting random chance ($p=0.001$), this confirms that European populations exhibit substantial transitional overlap---particularly across the Central European and Baltic belt---rather than sharply bounded, discrete partitions.
+    \item \textit{Unequal unit granularity and national inheritance.} Although our sovereign-state collapse tests ($N=44, 43, 40$; Table~\ref{tab:robustness}) prove that unequal sub-national disaggregation (four German, three UK, three Italian, and five Anglosphere units vs.\ single units for France and Russia) does not alter the West--East partition ($\text{ARI}=1.000$), national datasets such as FAO food balances and Giuliano--Nunn EA tables are still inherited identically by sub-national units, potentially attenuating within-country variance.
+    \item \textit{Genetic sampling gaps and $F_{\mathrm{ST}}$ versus recent IBD.} Public AADR v66.p1 lacks $n \ge 5$ present-day diploid samples for 27 of our 53 units, requiring explicit mixture approximations of neighbouring reference pools. Although restricting to the 25 directly sampled European AADR populations ($r_{\text{Gen,Nur}\mid\ln\text{km}}=0.006$, $p=0.455$) and substituting \citet{ralph2013geography} EuroIBD across 30 overlapping European countries ($\text{ARI}=1.000$) confirm our headline conclusions, pan-European IBD coverage across all 53 units (including settler and diaspora samples) remains unavailable in public microdata.
+    \item \textit{Ethnographic Atlas limitations in Europe.} As documented in Section~\ref{sec:dplace_audit}, European society coverage in D-PLACE EA v3.3 is sparse, inducing language-proxy collapse across Northwestern Europe in baseline \citet{giuliano2018ancestral} and focal-year heterogeneity spanning 800 BCE to 1960 CE. Although our results are invariant across cleaned EE+Siberia, raw EE+Siberia, and \texttt{WES} ($\text{ARI}=1.000$), finer historical ethnography for Western and Central European regions remains needed.
+    \item \textit{Heterogeneous facet reliability and diaspora proxies.} Several multi-indicator facets exhibit internal reliability below $0.70$ (\texttt{food} $0.404$, \texttt{learn} $0.491$, \texttt{ind} $0.550$, \texttt{fam} $0.558$), reflecting genuinely multi-dimensional historical constructs (e.g., medieval university age vs.\ modern tertiary enrollment) as well as measurement noise. Similarly, single-source dual checks (\texttt{gd, lang, scr, con, leg, art}) report both raw $r_{12}$ and Spearman--Brown $\rho_{\text{SB}}$ to avoid overstating single-coder reliability.
+    \item \textit{Ecological fallacy and temporal aggregation.} All variables represent regional population means or distributions rather than individual-level microdata, and combine deep-time traits ($F_{\mathrm{ST}}$, historical charters, pre-industrial ethnography) with contemporary surveys (2022--2026). Results describe aggregate structural alignment across historical layers, not individual identity or causal pathways from any single era.
+\end{enumerate}
+
+% =========================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% =========================================================================
+
+Combining genome-wide autosomal genetics, biogeography, 11 institutional and cultural facets, and pre-industrial D-PLACE Ethnographic Atlas data across 53 European and European-derived populations yields a clear, quantitatively verified conclusion. Macro-regional differentiation across the European world is statistically real ($p=0.001$ against permutation nulls) and remarkably invariant across alternative linkages, weightings, attenuation corrections, D-PLACE specifications, and outer-rim boundary tests. Yet Europe's primary macro-cleavage---separating a 38-unit Latin/Roman West from a 13-unit Byzantine East, with Israel and the Ashkenazi diaspora standing as statistical outliers until Levantine neighbours enter the frame---is overwhelmingly an \textit{institutional and historical} boundary rather than a biological one.
+
+Four church-linked cultural dimensions account for over one-third of realized distance variance, and removing them together shifts the entire Central European and Baltic Catholic\slash Protestant rim into the Eastern cluster. Conversely, within homeland Europe, once log geographic distance is controlled, autosomal genetic distance bears no statistically significant partial correlation with composite cultural distance ($r=0.094$, $p=0.136$). Across the full 53-unit frame, however, overseas Anglosphere settler societies and the Ashkenazi diaspora demonstrate that portable institutional, linguistic, and confessional packages persist across oceans independently of local geography. In this empirical sense, the classical nineteenth-century philosophical question of whether a unified ``good European'' identity transcends older confessional and regional fault lines receives a measured statistical answer: Europe is neither a featureless continuum nor a mosaic of immutable biological blocs, but a continuous geographic cline overlaid by durable, historically contingent institutional boundaries. Future work extending this open framework with NUTS-1 EVS\slash ESS microdata, pan-European IBD panels, and harmonized regional historical ethnography will further sharpen within-country resolution.
+
+% =========================================================================
+% References
+% =========================================================================
+\clearpage
+\bibliographystyle{apalike}
+\bibliography{references}
+
+% =========================================================================
+% Appendices
+% =========================================================================
+\clearpage
+\appendix
+\setcounter{table}{0}
+\renewcommand{\thetable}{A\arabic{table}}
+\renewcommand{\theHtable}{A\arabic{table}}
+\section{Complete 53-Unit Directory and Diagnostic Scores}
+
+Table~\ref{tab:units_all} lists all 53 core analytical units sorted by macro-cluster assignment and per-unit bootstrap support in the primary 14-facet specification (\textbf{M3a}), together with individual silhouette widths and robust MAD outlier $z$-scores.
+
+\input{tables/tabA1_units.tex}
+
+\section{Finer Sub-Group Structure (\texorpdfstring{$k=9$ and $k=13$}{k=9 and k=13})}
+
+Cutting the M3a consensus dendrogram at the secondary silhouette peak $k=9$ ($\text{sil}=0.253$) partitions the 53 units into nine interpretable sub-groups:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+    \item \textit{Northwestern, Alpine, French \& Anglosphere Core ($n=22$, West):} \texttt{FRA, BEL, LUX, NOR, SWE, DEN, NLD, SUI, AUT, NGR, RHI, SWA, BAV, ENG, SCO, IRL, ULS, USA, CAN, QUE, AUS, NZL}.
+    \item \textit{Central European \& Baltic Rim ($n=9$, West):} \texttt{SLO, CRO, HUN, EST, POL, BOH, SLK, LAT, LIT}.
+    \item \textit{Mediterranean Romance ($n=5$, West):} \texttt{NIT, MEZ, SAR, POR, ESP}.
+    \item \textit{Boreal North Periphery ($n=2$, West):} \texttt{ISL, FIN}.
+    \item \textit{Slavic--Balkan--Danubian East ($n=11$, East):} \texttt{RUS, BLR, UKR, GAL, MOL, ROM, BUL, SRB, MNE, BOS, MAC}.
+    \item \textit{Greece ($n=1$, East):} \texttt{GRE}.
+    \item \textit{Albania ($n=1$, East):} \texttt{ALB}.
+    \item \textit{Israel ($n=1$, Hebraic Outlier):} \texttt{ISR}.
+    \item \textit{Ashkenazim ($n=1$, Hebraic Outlier):} \texttt{ASH}.
+\end{enumerate}
+At $k=13$ ($\text{sil}=0.238$; $k=14$ peaks at $0.278$), the Eastern block further separates the East Slavic core (\texttt{RUS, BLR, UKR, GAL}), the South Slavic--Bulgarian Balkans (\texttt{BUL, MNE, SRB, BOS, MAC}), Romania (\texttt{ROM}), and Moldova (\texttt{MOL}), while \texttt{ISL} and \texttt{FIN} separate as distinct northern singletons.
+
+\end{document}

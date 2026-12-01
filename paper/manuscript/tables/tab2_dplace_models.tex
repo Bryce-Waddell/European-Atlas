@@ -1,0 +1,26 @@
+\begin{table}[!htbp]
+\centering
+\begin{threeparttable}
+\caption{D-PLACE Ethnographic Atlas Integration and Specification Comparison (53 Units)}
+\label{tab:dplace_models}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lp{4.3cm}cccccccc@{}}
+\toprule
+Mod. & Specification Description & Fac. & ARI & Sil. & Coph. & Boot & Min. & LOFO & Moved \\
+\midrule
+M1 & 13-facet core baseline (existing KII19 only) & 13 & 1.000 & 0.3115 & 0.8572 & 121/300 & 73\% & 13/13 & None \\
+M2 & 13-facet enriched (fam + EA006/12; food + EA001-005) & 13 & 1.000 & 0.3019 & 0.8553 & 85/300 & 64\% & 11/13 & None \\
+\textbf{M3a} & \textbf{14-facet primary (+ EA006/011/012 Marriage \& Residence)} & \textbf{14} & \textbf{1.000} & \textbf{0.3004} & \textbf{0.8481} & \textbf{81/300} & \textbf{53\%} & \textbf{12/14} & \textbf{None} \\
+M3b & 14-facet (+ EA001-005 Ancestral Subsistence) & 14 & 1.000 & 0.3019 & 0.8832 & 65/300 & 50\% & 8/14 & None \\
+M3c & 14-facet (+ EA001-005, EA028, EA042 Subsistence All) & 14 & 0.943 & 0.2970 & 0.8765 & 47/300 & 68\% & 11/14 & ISL \\
+M4a & 15-facet (+ EA Marriage/Res \& + EA Subsistence) & 15 & 1.000 & 0.2924 & 0.8757 & 47/300 & 42\% & 7/15 & None \\
+M4b & 15-facet (+ EA Marriage/Res \& + EA074/076 Inheritance) & 15 & 1.000 & 0.2986 & 0.8478 & 80/300 & 47\% & --- & None \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} All D-PLACE additions draw from D-PLACE (\url{https://d-place.org/}; Ethnographic Atlas CLDF v3.3, DOI \texttt{10.5281/zenodo.17984267}) and Giuliano \& Nunn (2018) v1.1 (Extended Eastern Europe and Siberia, incorporating Bondarenko et al.\ 2005), strictly excluding the five EA variables already embedded in Schulz et al.\ (2019) KII (\texttt{EA008, EA009, EA015, EA025, EA043}). Artifact-cleaned coding assigns European-derived \texttt{NZL} to settler norms (rather than 1820 Maori) and treats \texttt{ISR} as missing on Iron Age \texttt{Cj3} (800 BCE Hebrews); Table~\ref{tab:robustness} confirms identical macro-clusters under unmodified raw GN2018 ($\text{ARI}=1.000$) and the WES extension ($\text{ARI}=1.000$). Exhaustive screening of all 101 EA variables across 14 non-overlapping domains admitted only \texttt{ea\_mar} (\texttt{EA006/011/012}); Real \& Movable Property Inheritance (\texttt{EA074/076}, M4b; $\rho_{\text{SB}}=0.81$) preserves $\text{ARI}=1.000$ but fails the $\ge 80\%$ balanced-coverage gate (42/53, missing 11 Balkan/Central units), carries Murdock's (1963a) codebook warning, and drops minimum support to 47\%. M3a (bold) is adopted as the primary specification.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

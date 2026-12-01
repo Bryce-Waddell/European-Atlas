@@ -1,0 +1,29 @@
+\begin{table}[!htbp]
+\centering
+\begin{threeparttable}
+\caption{Outer-Rim Boundary Test (58 Units, 14 Facets): Outlier $z$-Scores and Nearest Neighbours}
+\label{tab:outer}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcclp{6.8cm}@{}}
+\toprule
+Unit & $z_{53}$ & $z_{58}$ & 58-Unit Branch ($k=3$) & Four Nearest Neighbours (Gower Distance) \\
+\midrule
+\texttt{TUR} & --- & 2.32 & Rim (TUR/LBN/ISR/ALB) & \texttt{ALB} (0.258), \texttt{BOS} (0.277), \texttt{MNE} (0.277), \texttt{LBN} (0.279) \\
+\texttt{GEO} & --- & 2.26 & Christendom (W/E) & \texttt{ARM} (0.248), \texttt{MOL} (0.249), \texttt{SRB} (0.264), \texttt{MNE} (0.280) \\
+\texttt{ARM} & --- & 2.40 & Christendom (W/E) & \texttt{GEO} (0.248), \texttt{MOL} (0.257), \texttt{MNE} (0.269), \texttt{UKR} (0.284) \\
+\texttt{LBN} & --- & 3.03 & Rim (TUR/LBN/ISR/ALB) & \texttt{MAR} (0.178), \texttt{ALB} (0.205), \texttt{TUR} (0.279), \texttt{ISR} (0.283) \\
+\texttt{MAR} & --- & 3.88 & Outlier & \texttt{LBN} (0.178), \texttt{ALB} (0.240), \texttt{TUR} (0.281), \texttt{ISR} (0.325) \\
+\texttt{ISR} & 4.35 & 2.73 & Rim (TUR/LBN/ISR/ALB) & \texttt{LBN} (0.283), \texttt{TUR} (0.319), \texttt{MAR} (0.325), \texttt{MNE} (0.329) \\
+\texttt{ASH} & 7.95 & 6.87 & Outlier & \texttt{ISR} (0.432), \texttt{CAN} (0.548), \texttt{AUS} (0.558), \texttt{BUL} (0.558) \\
+\texttt{ALB} & 3.12 & 1.79 & Rim (TUR/LBN/ISR/ALB) & \texttt{LBN} (0.205), \texttt{MNE} (0.209), \texttt{MAR} (0.240), \texttt{TUR} (0.258) \\
+\texttt{GRE} & 2.63 & 1.55 & Christendom (W/E) & \texttt{MNE} (0.253), \texttt{SRB} (0.291), \texttt{BUL} (0.296), \texttt{TUR} (0.300) \\
+\texttt{BOS} & 1.90 & 1.04 & Christendom (W/E) & \texttt{MAC} (0.124), \texttt{SRB} (0.148), \texttt{MNE} (0.164), \texttt{CRO} (0.214) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} $z_{53}$ and $z_{58}$ denote robust MAD-standardized mean-distance outlier scores in the 53-unit core frame and 58-unit expanded frame (flagged as outliers at $z > 3.5$). Including circum-Mediterranean and Caucasus neighbours drops Israel's outlier score from $4.35$ to $2.73$ (pairing closest to Lebanon at $0.283$), links Georgia and Armenia directly to Orthodox Eastern Europe, and leaves the Ashkenazi diaspora as an extreme statistical outlier ($z = 6.87$).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

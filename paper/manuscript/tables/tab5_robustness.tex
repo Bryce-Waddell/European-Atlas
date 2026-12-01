@@ -1,0 +1,49 @@
+\begin{table}[!htbp]
+\centering
+\begin{threeparttable}
+\caption{Robustness, Counterfactual, Granularity, Non-Hierarchical, and Biogeographic Sensitivity Tests (M3a)}
+\label{tab:robustness}
+\tiny
+\renewcommand{\arraystretch}{1.04}
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}p{4.6cm}ccccp{5.0cm}@{}}
+\toprule
+Perturbation / Specification Test & ARI & Sil. & Coph. & Mv. & Substantive Outcome \\
+\midrule
+Primary M3a headline (14 facets, UPGMA, RED) & 1.000 & 0.3004 & 0.8481 & 0 & 38 West, 13 East, 2 Outliers (0 unresolved) \\
+Null permutation model (1,000 draws) & --- & 0.1037 & 0.6412 & --- & Obs.\ beats null ($p=0.001$; 95th pct=0.145) \\
+\midrule
+Leave-one-facet-out (all 14) & 0.449 & 0.2985 & 0.8477 & 2 & 12/14 exact; dropping art/cal shifts Central/Baltic \\
+Drop 4 church facets (con, scr, art, cal) & 0.457 & 0.2771 & 0.8194 & 9 & 9 Central/Baltic units shift to East \\
+Ward.D2 linkage (on M0) & 1.000 & 0.3004 & 0.7087 & 0 & Exact match \\
+Complete linkage (on M0) & 0.523 & 0.2562 & 0.8034 & 7 & 7 units shifted \\
+Single linkage (on M0) & 0.508 & 0.1457 & 0.7276 & 11 & 11 units shifted \\
+Equal weights (1/14 per facet) & 1.000 & 0.3386 & 0.8706 & 0 & Exact match \\
+Rule 6 attenuation (Spearman-Brown rho) & 1.000 & 0.2973 & 0.8470 & 0 & exact 78/300 \\
+Rule 6 attenuation (raw r12 on 6 dual) & 1.000 & 0.2991 & 0.8483 & 0 & exact 82/300 \\
+Nature-only (gen + gd) & 0.064 & 0.4422 & 0.9105 & 18 & 18 units shifted \\
+Nurture-only (12 facets, RED weights) & 1.000 & 0.3225 & 0.8571 & 0 & Exact match \\
+Nurture-only (12 facets, equal 1/12) & 0.962 & 0.3256 & 0.8779 & 2 & Moved: BOS, ALB \\
+Exclude Ashkenazi civic-trust proxies & 1.000 & 0.2974 & 0.8476 & 0 & ASH z=9.59 \\
+D-PLACE GN2018 EE+Sib (unmodified raw) & 1.000 & 0.2996 & 0.8514 & 0 & exact 80/300 \\
+D-PLACE GN2018 EE+Sib+WES extension & 1.000 & 0.3014 & 0.8456 & 0 & exact 84/300 \\
+Outer-rim boundary test (58 units, +5 neighbours) & 0.074 & 0.2517 & 0.8486 & 12 & Splits Christendom (52) vs.\ Rim (4); ISR $z: 4.35 \to 2.73$ \\
+\midrule
+Sovereign-state collapse + ASH ($N=44$) & 1.000 & 0.2753 & 0.8308 & 0 & Exact match; Ch4-INF 38.4\% \\
+Pure sovereign states, no ASH ($N=43$) & 1.000 & 0.2697 & 0.8031 & 0 & Exact match; Ch4-drop ARI 0.347 \\
+Sovereign + Anglosphere collapsed ($N=40$) & 1.000 & 0.2721 & 0.8027 & 0 & Exact match; Ch4-drop ARI 0.311 \\
+Non-hierarchical PAM ($k=2$, 51 core) & 0.841 & 0.2968 & --- & 2 & Medoids \texttt{NGR, SRB}; diff: \texttt{SLO, CRO} \\
+EuroIBD genetic swap ($N=30$ Europe) & 1.000 & 0.2903 & --- & 0 & Exact match vs.\ AADR $F_{\mathrm{ST}}$ on 30 countries \\
+Outlier sweep: $z > 2.5$ / $z > 3.0$ & 0.962 & 0.2715 & 0.8481 & 2 & Only \texttt{ALB, GRE} ($z>2.5$) or \texttt{ALB} ($z>3.0$, ARI 0.979) \\
+Outlier sweep: $z > 4.0$ / No removal & 1.000 & 0.3004 & 0.8481 & 0 & Exact match even with zero MAD set-aside \\
+\texttt{gd} = WWF Hierarchical Tree EMD & 1.000 & 0.2796 & 0.8425 & 0 & Exact (84/300); $r_{\text{ERA5}}=0.41$, $r_{\text{size}}=0.63$ \\
+\texttt{gd} = WWF Flat Ecoregion Jaccard & 1.000 & 0.2541 & 0.8502 & 0 & Exact (70/300); 80.4\% pairs at $d=1$ \\
+\texttt{gd} = Continuous ERA5 Climate (4 vars) & 1.000 & 0.2909 & 0.8598 & 0 & Exact (74/300); $r_{\text{size}}=0.11$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} ARI is the Adjusted Rand Index (Hubert \& Arabie 1985) relative to the M3a headline partition. Top block: ablations, alternative linkages, equal/Rule 6 attenuation weights, Nature vs.\ Nurture, D-PLACE variants, and 58-unit outer rim (splits 52 Christian-heritage units vs.\ 4-unit rim \texttt{TUR, LBN, ISR, ALB} + outliers \texttt{ASH, MAR}; Latin West vs.\ Byzantine East intact). Bottom block: sovereign-state collapses ($N=44/43/40$), non-hierarchical PAM $k$-medoids ($k=2$ on 51 core units), 30-country EuroIBD swap, MAD outlier cutoff sweep ($z=2.5$ to no removal), and geographic descent substitutions using the 1,674-row WWF terrestrial ecoregion table and continuous ERA5 1991--2020 climate normals. Recomputing MAD outliers inside each of the 300 bootstrap draws yields 59/300 exact draws (vs.\ 81/300 fixed) and an identical consensus partition.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

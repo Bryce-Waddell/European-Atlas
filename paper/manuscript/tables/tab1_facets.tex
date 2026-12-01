@@ -1,0 +1,35 @@
+\begin{table}[!htbp]
+\centering
+\begin{threeparttable}
+\caption{Scored Facets in the Primary 14-Facet Model (M3a): Sources, Coverage, Reliability, Weights, and Effective Influence}
+\label{tab:facets}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}p{2.35cm}lp{3.35cm}p{1.65cm}cccccc@{}}
+\toprule
+Facet & Dom. & Primary Source (and Dual Check) & Distance & Cov. & $r_{\text{raw}}$ & $\rho_{\text{SB}}$ & RED & $\omega_f$ & INF \\
+\midrule
+Legal family & Nurture & Comparative law; LLSV dual & Tree EMD & 53/53 & 0.79 & 0.89 & 12.4\% & 7.2\% & 14.4\% \\
+Genetic descent & Nature & AADR v66.p1 (276,725 SNPs) & Norm. $\sqrt{F_{\mathrm{ST}}}$ & 53/53 & 1.00 & 1.00 & 6.6\% & 7.5\% & 10.7\% \\
+Script & Nurture & Daniels \& Bright; CLDR dual & Tree EMD & 53/53 & 0.96 & 0.98 & 6.2\% & 4.1\% & 9.7\% \\
+Festive calendar & Nurture & 2026 statutes; Bowler (2000) & Ruzicka + ovl. & 53/53 & 0.50 & 0.67 & 5.6\% & 4.5\% & 9.4\% \\
+Confession & Nurture & Pew/Censuses; COW WRP dual & Tree EMD & 53/53 & 0.92 & 0.96 & 4.8\% & 3.6\% & 9.0\% \\
+Architecture & Nurture & Canon strata; Wikidata P149 dual & Stratum matrix & 53/53 & 0.72 & 0.84 & 6.2\% & 3.2\% & 7.9\% \\
+Geographic descent & Nature & Udvardy/WWF; ERA5 dual & Biome + realm & 53/53 & 0.55 & 0.71 & 10.0\% & 5.7\% & 7.3\% \\
+Language & Nurture & CIA/Censuses; ASJP v20 dual & Tree EMD & 53/53 & 0.72 & 0.83 & 7.2\% & 5.8\% & 7.3\% \\
+Civic trust & Nurture & WVS/EVS/ESS; TI CPI 2024 & Min--max $L_1$ & 53/53 & 0.54 & 0.70 & 6.8\% & 7.7\% & 7.0\% \\
+Family \& kinship & Nurture & Schulz KII; Hajnal; cousin \% & Min--max $L_1$ & 53/53 & 0.30 & 0.56 & 5.3\% & 3.8\% & 6.6\% \\
+Learning & Nurture & Univ. age; books; 1910; WDI & Min--max $L_1$ & 52/53 & 0.19 & 0.49 & 8.8\% & 13.7\% & 3.1\% \\
+Individualism & Nurture & Hofstede; Minkov--Kaasa; Schwartz & Min--max $L_1$ & 51/53 & 0.29 & 0.55 & 6.3\% & 6.8\% & 3.0\% \\
+Foodways & Nurture & WHO; FAO 2013/2022 protein & Mean Hellinger & 52/53 & 0.14 & 0.40 & 6.4\% & 22.4\% & 2.5\% \\
+Ancestral marriage \& res. & Nurture & D-PLACE EA / GN2018 (EA006/11/12) & Mean TVD & 51/53 & 0.48 & 0.73 & 7.5\% & 4.1\% & 2.3\% \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Summary: Nature (2) = 18.0\% INF; Church-4 (\texttt{con,scr,art,cal}) = 35.9\% INF; $N_{\text{eff}} = 3.47$.}} & 100.0\% & 100.0\% & 100.0\% \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} Facets sorted by realized variance share (INF) in the 53-unit ($1,378$-pair) primary specification (M3a). Cov. reports units with at least one non-missing pairwise distance. $r_{\text{raw}}$ is the mean pairwise inter-component correlation (for multi-part facets) or dual-source correlation $r_{12}$ (for single-source dual-checked facets: \texttt{gd}, \texttt{lang}, \texttt{scr}, \texttt{con}, \texttt{leg}, \texttt{art}; for \texttt{gen}, odd- vs.\ even-autosome $\sqrt{F_{\mathrm{ST}}}$ correlation). $\rho_{\text{SB}}$ applies the Spearman--Brown prophecy formula $k\bar{r}/(1+(k-1)\bar{r})$. RED is the redundancy-discounted target voice; $\omega_f$ is the spread-normalized applied coefficient; INF is each facet's exact Gower-rescaled share of $\mathrm{Var}(D)$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

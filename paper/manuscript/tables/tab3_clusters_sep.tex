@@ -1,0 +1,33 @@
+\begin{table}[!htbp]
+\centering
+\begin{threeparttable}
+\caption{Per-Facet Cluster Separation Between Latin/Roman West ($n=38$), Byzantine East ($n=13$), and Hebraic Outliers ($n=2$)}
+\label{tab:separation}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}p{2.9cm}lccccccc@{}}
+\toprule
+Facet & Dom. & In W & In E & W--E & Gap ($\Delta$) & Out. & Alone ARI & INF \\
+\midrule
+Architecture & Nurture & 0.226 & 0.346 & 0.686 & +0.448 & 0.733 & 0.746 & 7.9\% \\
+Confession & Nurture & 0.147 & 0.279 & 0.519 & +0.358 & 0.964 & 0.456 & 9.0\% \\
+Family \& kinship & Nurture & 0.182 & 0.124 & 0.533 & +0.356 & 0.587 & 0.569 & 6.6\% \\
+Festive calendar & Nurture & 0.527 & 0.664 & 0.847 & +0.306 & 0.995 & 0.783 & 9.4\% \\
+Script & Nurture & 0.000 & 0.279 & 0.327 & +0.299 & 1.000 & 0.767 & 9.7\% \\
+Individualism & Nurture & 0.252 & 0.190 & 0.447 & +0.200 & 0.264 & 0.000 & 3.0\% \\
+Civic trust & Nurture & 0.228 & 0.141 & 0.392 & +0.172 & 0.238 & 0.580 & 7.0\% \\
+Ancestral marriage \& res. & Nurture & 0.547 & 0.573 & 0.686 & +0.136 & --- & 0.227 & 2.3\% \\
+Language & Nurture & 0.425 & 0.354 & 0.495 & +0.077 & 0.599 & 0.253 & 7.3\% \\
+Learning & Nurture & 0.219 & 0.172 & 0.292 & +0.077 & 0.250 & 0.070 & 3.1\% \\
+Foodways & Nurture & 0.146 & 0.179 & 0.186 & +0.037 & 0.225 & 0.176 & 2.5\% \\
+Genetic descent & Nature & 0.372 & 0.301 & 0.399 & +0.034 & 0.617 & 0.097 & 10.7\% \\
+Geographic descent & Nature & 0.274 & 0.288 & 0.279 & +0.003 & 0.414 & 0.064 & 7.3\% \\
+Legal family & Nurture & 0.538 & 0.353 & 0.501 & -0.019 & 0.801 & 0.065 & 14.4\% \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} Facets sorted by the West--East separation gap $\Delta = \bar{d}_{\text{between W--E}} - \bar{d}_{\text{within W,E}}$ on each facet's native $[0,1]$ distance scale. ``Outliers vs.\ Core'' is the mean distance from \texttt{ISR} and \texttt{ASH} to the 51 non-outlier units (--- where both are uncoded). ``Alone ARI'' is the Adjusted Rand Index comparing a UPGMA macro-partition built from that single facet alone against the 14-facet M3a headline partition. Legal family holds the largest total variance share (14.4\% INF) due to internal Western differentiation (Common vs.\ Romanistic vs.\ Germanic vs.\ Nordic law) despite near-zero West--East separation ($\Delta = -0.019$, Alone ARI $= 0.065$).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

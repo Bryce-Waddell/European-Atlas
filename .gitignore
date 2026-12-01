@@ -11,8 +11,9 @@ desktop.ini
 *.pem
 *.key
 
-# research data and local test state: never commit
+# research data and local test state: never commit (except archived D-PLACE EA CLDF tables in paper/)
 *.csv
+!paper/replication/data/ea_*.csv
 responses*.json
 .wrangler/
 .dev.vars
