@@ -25,3 +25,6 @@ index_v*.html
 AADR/
 writing/
 .claude/
+
+# Cloudflare Pages build output (see build.sh)
+dist/
