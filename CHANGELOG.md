@@ -280,7 +280,7 @@ MAJOR = the findings change; MINOR = a facet, region or section is added; PATCH 
 ### Added
 - The Peoplehood Quiz (`quiz.html`), with $5 result unlock through Stripe Checkout.
 - Opt-in research questions measuring how respondents hold their rite, tongue and law, with a free reading for participants and self-service withdrawal.
-- Research database (Cloudflare D1, `db/schema.sql`), admin export (`/api/data`), public aggregate summary (`/api/appropriation`) and offline analysis (`tools/appropriation.mjs`).
+- Research database (retired; formerly `db/schema.sql`), admin export (`/api/data`), public aggregate summary (`/api/appropriation`) and offline analysis (`tools/appropriation.mjs`).
 ### Removed
 - Plate IV (Layer B: appropriation, coded by hand). Plate V, compare two regions, is now Plate IV.
 

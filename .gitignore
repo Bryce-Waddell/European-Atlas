@@ -15,8 +15,6 @@ desktop.ini
 *.csv
 !paper/replication/data/ea_*.csv
 responses*.json
-.wrangler/
-.dev.vars
 
 # local version snapshots: keep out of the public site
 index_v*.html
@@ -25,6 +23,3 @@ index_v*.html
 AADR/
 writing/
 .claude/
-
-# Cloudflare Pages build output (see build.sh)
-dist/
